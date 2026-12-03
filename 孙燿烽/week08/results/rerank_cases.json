@@ -1,0 +1,160 @@
+{
+  "first_stage": "bi_zs_bge",
+  "queries": 6150,
+  "cross": {
+    "cross_bert": {
+      "top1_lost": 376,
+      "top1_gained": 268,
+      "lost_new_top1": {
+        "labeled_negative": 2,
+        "unlabeled": 374
+      },
+      "examples_random_seed0": [
+        {
+          "query": "有什么好看的爱情动漫",
+          "first_stage_top1_relevant": "有什么好看的爱情动漫？",
+          "its_prob": 0.9992925732719526,
+          "its_rank_after_rerank": 2,
+          "cross_top1_unlabeled": "有什么好看的爱情动画",
+          "cross_top1_prob": 0.9993222022243501
+        },
+        {
+          "query": "求一本玄幻小说",
+          "first_stage_top1_relevant": "求一本好的玄幻小说",
+          "its_prob": 0.99555039008443,
+          "its_rank_after_rerank": 7,
+          "cross_top1_unlabeled": "找一本玄幻的小说！",
+          "cross_top1_prob": 0.9988390026711232
+        },
+        {
+          "query": "为什么我家的电脑不能玩游戏了",
+          "first_stage_top1_relevant": "为什么我家电脑下载网络游戏玩不了",
+          "its_prob": 0.5719694050570988,
+          "its_rank_after_rerank": 3,
+          "cross_top1_unlabeled": "为什么我最近不喜欢玩游戏了",
+          "cross_top1_prob": 0.6768147975232823
+        },
+        {
+          "query": "怎么更改微信头像",
+          "first_stage_top1_relevant": "微信如何更改头像",
+          "its_prob": 0.9989048589259828,
+          "its_rank_after_rerank": 2,
+          "cross_top1_unlabeled": "微信头像怎么改",
+          "cross_top1_prob": 0.9989588424469845
+        },
+        {
+          "query": "电脑键盘失灵，",
+          "first_stage_top1_relevant": "我电脑键盘失灵了!",
+          "its_prob": 0.9828003581580098,
+          "its_rank_after_rerank": 2,
+          "cross_top1_unlabeled": "键盘失灵了！",
+          "cross_top1_prob": 0.9836561696540997
+        },
+        {
+          "query": "现在有什么动画片好看呢？",
+          "first_stage_top1_relevant": "现在有什么好看的动画片吗？",
+          "its_prob": 0.9989718980842647,
+          "its_rank_after_rerank": 3,
+          "cross_top1_unlabeled": "现在有什么好看的动画片",
+          "cross_top1_prob": 0.9993267652107739
+        },
+        {
+          "query": "格力空调好还是美的空调好？",
+          "first_stage_top1_relevant": "买格力空调好还是美的空调好？",
+          "its_prob": 0.9964218682359648,
+          "its_rank_after_rerank": 2,
+          "cross_top1_unlabeled": "格力空调好还是美的空调好。",
+          "cross_top1_prob": 0.9992188987453097
+        },
+        {
+          "query": "我怎么用手机充值卡给别人充话费",
+          "first_stage_top1_relevant": "手机充值卡怎么交话费",
+          "its_prob": 0.8705749396591802,
+          "its_rank_after_rerank": 2,
+          "cross_top1_unlabeled": "怎样用充值卡充话费",
+          "cross_top1_prob": 0.8799631722575529
+        },
+        {
+          "query": "物理怎样学好？",
+          "first_stage_top1_relevant": "怎样学好物理",
+          "its_prob": 0.9989078661759428,
+          "its_rank_after_rerank": 2,
+          "cross_top1_unlabeled": "如何学好物理",
+          "cross_top1_prob": 0.9989636598068152
+        },
+        {
+          "query": "最好玩的手机网游",
+          "first_stage_top1_relevant": "好玩的手机网游",
+          "its_prob": 0.9573840113643337,
+          "its_rank_after_rerank": 2,
+          "cross_top1_unlabeled": "什么网络游戏最好玩，手机",
+          "cross_top1_prob": 0.9681262790294485
+        },
+        {
+          "query": "请问这张图片出自哪里呢？",
+          "first_stage_top1_relevant": "请问这张图片出自哪个？",
+          "its_prob": 0.9892816898514931,
+          "its_rank_after_rerank": 17,
+          "cross_top1_unlabeled": "这张图片出自哪里啊？",
+          "cross_top1_prob": 0.9984112163923592
+        },
+        {
+          "query": "张杰这个头型叫什么",
+          "first_stage_top1_relevant": "张杰是什么头型",
+          "its_prob": 0.9856954057838008,
+          "its_rank_after_rerank": 4,
+          "cross_top1_unlabeled": "张杰这个发型是什么。",
+          "cross_top1_prob": 0.9986507016392379
+        },
+        {
+          "query": "甲亢的症状都有哪些？",
+          "first_stage_top1_relevant": "甲亢的症状表现有哪些",
+          "its_prob": 0.9994484222644637,
+          "its_rank_after_rerank": 2,
+          "cross_top1_unlabeled": "甲亢有哪些症状",
+          "cross_top1_prob": 0.9995188021804655
+        },
+        {
+          "query": "哪个购物网站可以货到付款。",
+          "first_stage_top1_relevant": "哪个购物软件可以货到付款。",
+          "its_prob": 0.689088322096038,
+          "its_rank_after_rerank": 3,
+          "cross_top1_unlabeled": "哪些购物网站支持货到付款",
+          "cross_top1_prob": 0.9774572152965464
+        }
+      ]
+    },
+    "cross_bert_l4": {
+      "top1_lost": 345,
+      "top1_gained": 265,
+      "lost_new_top1": {
+        "labeled_negative": 2,
+        "unlabeled": 343
+      }
+    },
+    "cross_bge": {
+      "top1_lost": 348,
+      "top1_gained": 299,
+      "lost_new_top1": {
+        "labeled_negative": 3,
+        "unlabeled": 345
+      }
+    },
+    "cross_macbert": {
+      "top1_lost": 382,
+      "top1_gained": 286,
+      "lost_new_top1": {
+        "labeled_negative": 4,
+        "unlabeled": 378
+      }
+    },
+    "cross_roberta": {
+      "top1_lost": 373,
+      "top1_gained": 253,
+      "lost_new_top1": {
+        "labeled_negative": 2,
+        "unlabeled": 371
+      }
+    }
+  }
+}

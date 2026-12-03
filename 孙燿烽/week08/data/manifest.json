@@ -1,0 +1,123 @@
+{
+  "source": {
+    "repo_id": "C-MTEB/LCQMC",
+    "revision": "17f9b096f80380fce5ed12a9be8be7784b337daf"
+  },
+  "raw_train_pairs": 238766,
+  "train_removed": {
+    "overlap_with_val_or_test": 411,
+    "conflicting_label_duplicates": 268,
+    "exact_duplicates": 1359
+  },
+  "splits": {
+    "train": {
+      "pairs": 236728,
+      "positive": 136918,
+      "negative": 99810,
+      "positive_rate": 0.5784,
+      "unique_sentences": 245885,
+      "chars_mean": 10.94,
+      "chars_p95": 19,
+      "chars_max": 131,
+      "identical_pairs": 178
+    },
+    "val": {
+      "pairs": 8802,
+      "positive": 4402,
+      "negative": 4400,
+      "positive_rate": 0.5001,
+      "unique_sentences": 15917,
+      "chars_mean": 12.49,
+      "chars_p95": 19,
+      "chars_max": 36,
+      "identical_pairs": 0
+    },
+    "test": {
+      "pairs": 12500,
+      "positive": 6250,
+      "negative": 6250,
+      "positive_rate": 0.5,
+      "unique_sentences": 23557,
+      "chars_mean": 9.72,
+      "chars_p95": 14,
+      "chars_max": 27,
+      "identical_pairs": 3
+    }
+  },
+  "pair_overlap_after_cleaning": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 7
+  },
+  "sentence_overlap": {
+    "val_sentences_seen_in_train": 0.8291,
+    "test_sentences_seen_in_train": 0.6624
+  },
+  "lexical_overlap": {
+    "val_label0_char_jaccard_mean": 0.5561,
+    "val_label1_char_jaccard_mean": 0.7145,
+    "test_label0_char_jaccard_mean": 0.5687,
+    "test_label1_char_jaccard_mean": 0.7405
+  },
+  "positive_rate_by_shorter_sentence_chars": {
+    "train": {
+      "[0,8)": {
+        "pairs": 56792,
+        "positive_rate": 0.5977
+      },
+      "[8,10)": {
+        "pairs": 71643,
+        "positive_rate": 0.6404
+      },
+      "[10,13)": {
+        "pairs": 72850,
+        "positive_rate": 0.6188
+      },
+      "[13,)": {
+        "pairs": 35443,
+        "positive_rate": 0.339
+      }
+    },
+    "val": {
+      "[0,8)": {
+        "pairs": 618,
+        "positive_rate": 0.0
+      },
+      "[8,10)": {
+        "pairs": 831,
+        "positive_rate": 0.0
+      },
+      "[10,13)": {
+        "pairs": 4482,
+        "positive_rate": 0.5855
+      },
+      "[13,)": {
+        "pairs": 2871,
+        "positive_rate": 0.6193
+      }
+    },
+    "test": {
+      "[0,8)": {
+        "pairs": 3847,
+        "positive_rate": 0.412
+      },
+      "[8,10)": {
+        "pairs": 3971,
+        "positive_rate": 0.5336
+      },
+      "[10,13)": {
+        "pairs": 3901,
+        "positive_rate": 0.5558
+      },
+      "[13,)": {
+        "pairs": 781,
+        "positive_rate": 0.484
+      }
+    }
+  },
+  "files_sha256": {
+    "train.jsonl": "e1f997285f41411a656bc074c9cd2095a99be49a20989ed6fb0981710330ab33",
+    "val.jsonl": "665035588c573901421595a607002c501a7b9ca8894854c5db3241e436811315",
+    "test.jsonl": "b1d65e8e85d9b4c74d60b6c4b46b4ea7c5d8bacb5f0cdefbb7948c90252dd8af"
+  }
+}

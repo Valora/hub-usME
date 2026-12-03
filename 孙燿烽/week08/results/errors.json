@@ -1,0 +1,420 @@
+{
+  "bi_cosent_bert": {
+    "false_positive": {
+      "count": 1103,
+      "most_confident": [
+        {
+          "id": "test-009796",
+          "sentence1": "美国那里好玩？",
+          "sentence2": "美国哪里好玩",
+          "label": 0,
+          "score": 0.9853551983833313,
+          "char_jaccard": 0.625
+        },
+        {
+          "id": "test-002706",
+          "sentence1": "哪里的风景最美",
+          "sentence2": "那里的风景最美？",
+          "label": 0,
+          "score": 0.9781091213226318,
+          "char_jaccard": 0.667
+        },
+        {
+          "id": "test-009320",
+          "sentence1": "仿写句子练习及答案",
+          "sentence2": "仿写句子练习答案",
+          "label": 0,
+          "score": 0.9774436950683594,
+          "char_jaccard": 0.889
+        },
+        {
+          "id": "test-000819",
+          "sentence1": "老板牌油烟机怎么样",
+          "sentence2": "老板油烟机怎么样",
+          "label": 0,
+          "score": 0.9765918254852295,
+          "char_jaccard": 0.889
+        },
+        {
+          "id": "test-006523",
+          "sentence1": "想给我女儿取个小名",
+          "sentence2": "帮我女儿取个小名？",
+          "label": 0,
+          "score": 0.9760614633560181,
+          "char_jaccard": 0.636
+        },
+        {
+          "id": "test-008785",
+          "sentence1": "怎样洗澡才干净",
+          "sentence2": "洗澡怎么洗最干净",
+          "label": 0,
+          "score": 0.9753410816192627,
+          "char_jaccard": 0.556
+        },
+        {
+          "id": "test-009968",
+          "sentence1": "世界杯吉祥物叫什么？",
+          "sentence2": "世界杯吉祥物是啥",
+          "label": 0,
+          "score": 0.9750871062278748,
+          "char_jaccard": 0.5
+        },
+        {
+          "id": "test-010883",
+          "sentence1": "这个小女孩叫什么名字？",
+          "sentence2": "这个小女孩是谁？叫什么名字？",
+          "label": 0,
+          "score": 0.9724791049957275,
+          "char_jaccard": 0.846
+        },
+        {
+          "id": "test-002816",
+          "sentence1": "不能说的秘密",
+          "sentence2": "关于不能说的秘密",
+          "label": 0,
+          "score": 0.9714708924293518,
+          "char_jaccard": 0.75
+        },
+        {
+          "id": "test-005756",
+          "sentence1": "爸爸你会唱小星星吗",
+          "sentence2": "爸爸：你会唱小星星么",
+          "label": 0,
+          "score": 0.9696365594863892,
+          "char_jaccard": 0.667
+        },
+        {
+          "id": "test-002622",
+          "sentence1": "手机怎么连接小米电视",
+          "sentence2": "小米手机怎么连接电视",
+          "label": 0,
+          "score": 0.9696363210678101,
+          "char_jaccard": 1.0
+        },
+        {
+          "id": "test-000773",
+          "sentence1": "怎样在手机上找回支付密码",
+          "sentence2": "怎样找回手机支付密码",
+          "label": 0,
+          "score": 0.9696250557899475,
+          "char_jaccard": 0.833
+        }
+      ]
+    },
+    "false_negative": {
+      "count": 436,
+      "most_confident": [
+        {
+          "id": "test-007276",
+          "sentence1": "酶的特征是什么？",
+          "sentence2": "属羊的有什么特征",
+          "label": 1,
+          "score": 0.34856346249580383,
+          "char_jaccard": 0.455
+        },
+        {
+          "id": "test-007472",
+          "sentence1": "老婆是什么意思",
+          "sentence2": "老婆对我说。她恨我是什么意思",
+          "label": 1,
+          "score": 0.4714396893978119,
+          "char_jaccard": 0.538
+        },
+        {
+          "id": "test-000695",
+          "sentence1": "什么时候是尾牙啊？",
+          "sentence2": "什么是尾牙油",
+          "label": 1,
+          "score": 0.4718036651611328,
+          "char_jaccard": 0.5
+        },
+        {
+          "id": "test-009019",
+          "sentence1": "听古人怎么说",
+          "sentence2": "也字古人怎么说",
+          "label": 1,
+          "score": 0.532611072063446,
+          "char_jaccard": 0.625
+        },
+        {
+          "id": "test-008027",
+          "sentence1": "什么是浮云…这就是浮云…",
+          "sentence2": "什么都是浮云11111111111111111",
+          "label": 1,
+          "score": 0.5485162734985352,
+          "char_jaccard": 0.5
+        },
+        {
+          "id": "test-003767",
+          "sentence1": "产妇五天拉肚子吃什么药好",
+          "sentence2": "哺乳期拉肚子吃什么食物好",
+          "label": 1,
+          "score": 0.5554202795028687,
+          "char_jaccard": 0.412
+        },
+        {
+          "id": "test-004748",
+          "sentence1": "她的面相如何",
+          "sentence2": "面相如何？奸门和痣，怎么解？",
+          "label": 1,
+          "score": 0.5849262475967407,
+          "char_jaccard": 0.267
+        },
+        {
+          "id": "test-005335",
+          "sentence1": "俄到底是什么星座",
+          "sentence2": "我到底是什么星座？",
+          "label": 1,
+          "score": 0.597865104675293,
+          "char_jaccard": 0.7
+        },
+        {
+          "id": "test-002185",
+          "sentence1": "有什么成语是带数字的",
+          "sentence2": "带数字四的带有光的是什么成语",
+          "label": 1,
+          "score": 0.603393018245697,
+          "char_jaccard": 0.833
+        },
+        {
+          "id": "test-002544",
+          "sentence1": "兔子是母的起什么名字好呢？",
+          "sentence2": "qq飞车宠物取什么名字好我的宠物是母兔子",
+          "label": 1,
+          "score": 0.6039271950721741,
+          "char_jaccard": 0.5
+        },
+        {
+          "id": "test-005989",
+          "sentence1": "茶是碱性还是酸性",
+          "sentence2": "钙是酸性还是碱性",
+          "label": 1,
+          "score": 0.6079976558685303,
+          "char_jaccard": 0.714
+        },
+        {
+          "id": "test-006186",
+          "sentence1": "香港八达通卡在哪里可以退",
+          "sentence2": "香港哪里买八达通",
+          "label": 1,
+          "score": 0.6108711361885071,
+          "char_jaccard": 0.538
+        }
+      ]
+    }
+  },
+  "cross_macbert": {
+    "false_positive": {
+      "count": 1480,
+      "most_confident": [
+        {
+          "id": "test-009796",
+          "sentence1": "美国那里好玩？",
+          "sentence2": "美国哪里好玩",
+          "label": 0,
+          "score": 0.999472628542502,
+          "char_jaccard": 0.625
+        },
+        {
+          "id": "test-002706",
+          "sentence1": "哪里的风景最美",
+          "sentence2": "那里的风景最美？",
+          "label": 0,
+          "score": 0.9994662417856006,
+          "char_jaccard": 0.667
+        },
+        {
+          "id": "test-009968",
+          "sentence1": "世界杯吉祥物叫什么？",
+          "sentence2": "世界杯吉祥物是啥",
+          "label": 0,
+          "score": 0.9993601641860094,
+          "char_jaccard": 0.5
+        },
+        {
+          "id": "test-009908",
+          "sentence1": "怎样下载爱奇艺视频",
+          "sentence2": "爱奇艺怎么下载视频？",
+          "label": 0,
+          "score": 0.9992520082148179,
+          "char_jaccard": 0.727
+        },
+        {
+          "id": "test-012364",
+          "sentence1": "怎样有效的转移注意力",
+          "sentence2": "怎样转移自己的注意力！",
+          "label": 0,
+          "score": 0.9992381452634786,
+          "char_jaccard": 0.615
+        },
+        {
+          "id": "test-002545",
+          "sentence1": "刀塔传奇女神联盟哪个好玩",
+          "sentence2": "刀塔联盟刀塔女神刀塔传奇哪个好玩",
+          "label": 0,
+          "score": 0.9991691224813332,
+          "char_jaccard": 1.0
+        },
+        {
+          "id": "test-008823",
+          "sentence1": "地铁跑酷怎么开始？",
+          "sentence2": "地铁跑酷，咋弄啊",
+          "label": 0,
+          "score": 0.9991584277179114,
+          "char_jaccard": 0.308
+        },
+        {
+          "id": "test-005042",
+          "sentence1": "在哪里查中考成绩？怎么查。",
+          "sentence2": "怎样查中考成绩",
+          "label": 0,
+          "score": 0.999125439220306,
+          "char_jaccard": 0.462
+        },
+        {
+          "id": "test-003520",
+          "sentence1": "什么是经济基础决定上层建筑",
+          "sentence2": "什么决定经济基础，经济基础决定上层建筑",
+          "label": 0,
+          "score": 0.999007516660615,
+          "char_jaccard": 0.857
+        },
+        {
+          "id": "test-000304",
+          "sentence1": "红龙女王和闪金镇的那一夜",
+          "sentence2": "求红龙女王跟闪金镇的那一夜",
+          "label": 0,
+          "score": 0.9989413823639954,
+          "char_jaccard": 0.786
+        },
+        {
+          "id": "test-006523",
+          "sentence1": "想给我女儿取个小名",
+          "sentence2": "帮我女儿取个小名？",
+          "label": 0,
+          "score": 0.9987485053338384,
+          "char_jaccard": 0.636
+        },
+        {
+          "id": "test-002297",
+          "sentence1": "喝完酒喝什么可以解酒？",
+          "sentence2": "喝完酒吃什么解酒？",
+          "label": 0,
+          "score": 0.9987212708608384,
+          "char_jaccard": 0.7
+        }
+      ]
+    },
+    "false_negative": {
+      "count": 262,
+      "most_confident": [
+        {
+          "id": "test-000695",
+          "sentence1": "什么时候是尾牙啊？",
+          "sentence2": "什么是尾牙油",
+          "label": 1,
+          "score": 0.001901992929437306,
+          "char_jaccard": 0.5
+        },
+        {
+          "id": "test-005989",
+          "sentence1": "茶是碱性还是酸性",
+          "sentence2": "钙是酸性还是碱性",
+          "label": 1,
+          "score": 0.0020418871838585044,
+          "char_jaccard": 0.714
+        },
+        {
+          "id": "test-003767",
+          "sentence1": "产妇五天拉肚子吃什么药好",
+          "sentence2": "哺乳期拉肚子吃什么食物好",
+          "label": 1,
+          "score": 0.002094503555305495,
+          "char_jaccard": 0.412
+        },
+        {
+          "id": "test-001732",
+          "sentence1": "李易峰是成都哪里人？",
+          "sentence2": "李易峰成都的家在哪里？",
+          "label": 1,
+          "score": 0.002582066862272575,
+          "char_jaccard": 0.615
+        },
+        {
+          "id": "test-007276",
+          "sentence1": "酶的特征是什么？",
+          "sentence2": "属羊的有什么特征",
+          "label": 1,
+          "score": 0.0030124987906660727,
+          "char_jaccard": 0.455
+        },
+        {
+          "id": "test-000924",
+          "sentence1": "生鸡蛋可以吃吗？",
+          "sentence2": "鸡蛋不煮能吃吗？",
+          "label": 1,
+          "score": 0.004522938201569648,
+          "char_jaccard": 0.455
+        },
+        {
+          "id": "test-007472",
+          "sentence1": "老婆是什么意思",
+          "sentence2": "老婆对我说。她恨我是什么意思",
+          "label": 1,
+          "score": 0.0046849199214617524,
+          "char_jaccard": 0.538
+        },
+        {
+          "id": "test-005656",
+          "sentence1": "滨州想买钢琴。",
+          "sentence2": "滨州，学钢琴！",
+          "label": 1,
+          "score": 0.005712855803626481,
+          "char_jaccard": 0.4
+        },
+        {
+          "id": "test-000757",
+          "sentence1": "门户网站的盈利模式有哪些?",
+          "sentence2": "地方网站的盈利模式有哪些",
+          "label": 1,
+          "score": 0.006315515165053012,
+          "char_jaccard": 0.667
+        },
+        {
+          "id": "test-002933",
+          "sentence1": "帮忙给我的店面取个名字?",
+          "sentence2": "帮忙给我的公司取个名字吧",
+          "label": 1,
+          "score": 0.007885795757061413,
+          "char_jaccard": 0.6
+        },
+        {
+          "id": "test-006186",
+          "sentence1": "香港八达通卡在哪里可以退",
+          "sentence2": "香港哪里买八达通",
+          "label": 1,
+          "score": 0.009194127183487348,
+          "char_jaccard": 0.538
+        },
+        {
+          "id": "test-007850",
+          "sentence1": "支付宝密码怎么找",
+          "sentence2": "支付宝密码被锁如何解",
+          "label": 1,
+          "score": 0.010245752213139317,
+          "char_jaccard": 0.385
+        }
+      ]
+    }
+  },
+  "agreement": {
+    "methods": {
+      "best_bi": "bi_cosent_bert",
+      "best_cross": "cross_macbert"
+    },
+    "both_correct": 10357,
+    "bi_only": 604,
+    "cross_only": 401,
+    "both_wrong": 1138
+  }
+}
