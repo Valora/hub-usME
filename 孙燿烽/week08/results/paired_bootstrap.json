@@ -1,0 +1,299 @@
+[
+  {
+    "a": "bi_cosine_bert",
+    "b": "bi_zs_bert",
+    "diff_acc": 0.1036,
+    "ci95": [
+      0.09311799999999999,
+      0.11408
+    ],
+    "a_only_correct": 2727,
+    "b_only_correct": 1432
+  },
+  {
+    "a": "bi_cosine_roberta",
+    "b": "bi_zs_roberta",
+    "diff_acc": 0.0776,
+    "ci95": [
+      0.068078,
+      0.08712
+    ],
+    "a_only_correct": 2281,
+    "b_only_correct": 1311
+  },
+  {
+    "a": "bi_cosine_macbert",
+    "b": "bi_zs_macbert",
+    "diff_acc": 0.11616,
+    "ci95": [
+      0.10592,
+      0.126082
+    ],
+    "a_only_correct": 2809,
+    "b_only_correct": 1357
+  },
+  {
+    "a": "bi_cosine_bge",
+    "b": "bi_zs_bge",
+    "diff_acc": -0.03472,
+    "ci95": [
+      -0.0432,
+      -0.02672
+    ],
+    "a_only_correct": 1061,
+    "b_only_correct": 1495
+  },
+  {
+    "a": "cross_bert",
+    "b": "bi_cosine_bert",
+    "diff_acc": 0.03688,
+    "ci95": [
+      0.03088,
+      0.04272
+    ],
+    "a_only_correct": 893,
+    "b_only_correct": 432
+  },
+  {
+    "a": "cross_roberta",
+    "b": "bi_cosine_roberta",
+    "diff_acc": 0.01792,
+    "ci95": [
+      0.0124,
+      0.02360399999999998
+    ],
+    "a_only_correct": 757,
+    "b_only_correct": 533
+  },
+  {
+    "a": "cross_macbert",
+    "b": "bi_cosine_macbert",
+    "diff_acc": 0.03128,
+    "ci95": [
+      0.025918,
+      0.03704
+    ],
+    "a_only_correct": 848,
+    "b_only_correct": 457
+  },
+  {
+    "a": "cross_bge",
+    "b": "bi_cosine_bge",
+    "diff_acc": 0.02864,
+    "ci95": [
+      0.022478,
+      0.03488199999999999
+    ],
+    "a_only_correct": 949,
+    "b_only_correct": 591
+  },
+  {
+    "a": "bi_cosine_roberta",
+    "b": "bi_cosine_bert",
+    "diff_acc": 0.01128,
+    "ci95": [
+      0.00696,
+      0.01552
+    ],
+    "a_only_correct": 449,
+    "b_only_correct": 308
+  },
+  {
+    "a": "bi_cosine_macbert",
+    "b": "bi_cosine_bert",
+    "diff_acc": 0.00136,
+    "ci95": [
+      -0.00296,
+      0.0056
+    ],
+    "a_only_correct": 378,
+    "b_only_correct": 361
+  },
+  {
+    "a": "bi_cosine_bge",
+    "b": "bi_cosine_bert",
+    "diff_acc": -0.0292,
+    "ci95": [
+      -0.0348,
+      -0.0236
+    ],
+    "a_only_correct": 423,
+    "b_only_correct": 788
+  },
+  {
+    "a": "cross_roberta",
+    "b": "cross_bert",
+    "diff_acc": -0.00768,
+    "ci95": [
+      -0.01192,
+      -0.00344
+    ],
+    "a_only_correct": 290,
+    "b_only_correct": 386
+  },
+  {
+    "a": "cross_macbert",
+    "b": "cross_bert",
+    "diff_acc": -0.00424,
+    "ci95": [
+      -0.008004,
+      -0.00016
+    ],
+    "a_only_correct": 295,
+    "b_only_correct": 348
+  },
+  {
+    "a": "cross_bge",
+    "b": "cross_bert",
+    "diff_acc": -0.03744,
+    "ci95": [
+      -0.042802,
+      -0.03199800000000001
+    ],
+    "a_only_correct": 337,
+    "b_only_correct": 805
+  },
+  {
+    "a": "bi_cosine_bert",
+    "b": "bi_cosine_bert_l4",
+    "diff_acc": 0.03312,
+    "ci95": [
+      0.0276,
+      0.03848
+    ],
+    "a_only_correct": 839,
+    "b_only_correct": 425
+  },
+  {
+    "a": "cross_bert",
+    "b": "cross_bert_l4",
+    "diff_acc": 0.01624,
+    "ci95": [
+      0.0116,
+      0.02064
+    ],
+    "a_only_correct": 552,
+    "b_only_correct": 349
+  },
+  {
+    "a": "bi_cosent_bert",
+    "b": "bi_cosine_bert",
+    "diff_acc": 0.04888,
+    "ci95": [
+      0.04304,
+      0.05512199999999999
+    ],
+    "a_only_correct": 1028,
+    "b_only_correct": 417
+  },
+  {
+    "a": "bi_infonce_bert",
+    "b": "bi_cosine_bert",
+    "diff_acc": 0.03344,
+    "ci95": [
+      0.027118,
+      0.04056
+    ],
+    "a_only_correct": 1139,
+    "b_only_correct": 721
+  },
+  {
+    "a": "bi_triplet_bert",
+    "b": "bi_cosine_bert",
+    "diff_acc": 0.0412,
+    "ci95": [
+      0.03448,
+      0.047923999999999974
+    ],
+    "a_only_correct": 1163,
+    "b_only_correct": 648
+  },
+  {
+    "a": "bi_cosent_bge",
+    "b": "bi_zs_bge",
+    "diff_acc": 0.03968,
+    "ci95": [
+      0.03376,
+      0.04536
+    ],
+    "a_only_correct": 915,
+    "b_only_correct": 419
+  },
+  {
+    "a": "bi_infonce_bge",
+    "b": "bi_zs_bge",
+    "diff_acc": 0.02424,
+    "ci95": [
+      0.01912,
+      0.02896
+    ],
+    "a_only_correct": 648,
+    "b_only_correct": 345
+  },
+  {
+    "a": "bi_cosent_bge",
+    "b": "bi_cosent_bert",
+    "diff_acc": -0.00368,
+    "ci95": [
+      -0.00832,
+      0.00128
+    ],
+    "a_only_correct": 413,
+    "b_only_correct": 459
+  },
+  {
+    "a": "bi_infonce_bge",
+    "b": "bi_infonce_bert",
+    "diff_acc": -0.00368,
+    "ci95": [
+      -0.0088,
+      0.00128
+    ],
+    "a_only_correct": 497,
+    "b_only_correct": 543
+  },
+  {
+    "a": "bi_cosent_bert",
+    "b": "cross_bert",
+    "diff_acc": 0.012,
+    "ci95": [
+      0.007278,
+      0.016881999999999987
+    ],
+    "a_only_correct": 561,
+    "b_only_correct": 411
+  },
+  {
+    "a": "cross_bert@val_thr",
+    "b": "cross_bert",
+    "diff_acc": 0.01808,
+    "ci95": [
+      0.014398,
+      0.02176
+    ],
+    "a_only_correct": 382,
+    "b_only_correct": 156
+  },
+  {
+    "a": "cross_bert@val_thr",
+    "b": "bi_cosent_bert",
+    "diff_acc": 0.00608,
+    "ci95": [
+      0.00152,
+      0.01056
+    ],
+    "a_only_correct": 462,
+    "b_only_correct": 386
+  },
+  {
+    "a": "bi_zs_bge",
+    "b": "lexical_jaccard",
+    "diff_acc": 0.13264,
+    "ci95": [
+      0.1244,
+      0.14072
+    ],
+    "a_only_correct": 2308,
+    "b_only_correct": 650
+  }
+]

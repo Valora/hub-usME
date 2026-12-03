@@ -1,0 +1,106 @@
+{
+  "seed": 42,
+  "dataset": {
+    "repo_id": "C-MTEB/LCQMC",
+    "revision": "17f9b096f80380fce5ed12a9be8be7784b337daf",
+    "files": {
+      "train": "data/train-00000-of-00001-83493a6b9e29a4d0.parquet",
+      "validation": "data/validation-00000-of-00001-ae04bea7d65ea894.parquet",
+      "test": "data/test-00000-of-00001-cb3f2553acbb3663.parquet"
+    }
+  },
+  "hf_endpoint": "https://hf-mirror.com",
+  "models": {
+    "bert": {
+      "repo_id": "google-bert/bert-base-chinese",
+      "revision": "8f23c25b06e129b6c986331a13d8d025a92cf0ea",
+      "files": [
+        "config.json",
+        "model.safetensors",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.txt"
+      ],
+      "pool": "mean"
+    },
+    "roberta": {
+      "repo_id": "hfl/chinese-roberta-wwm-ext",
+      "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+      "files": [
+        "config.json",
+        "pytorch_model.bin",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.txt",
+        "added_tokens.json",
+        "special_tokens_map.json"
+      ],
+      "pool": "mean"
+    },
+    "macbert": {
+      "repo_id": "hfl/chinese-macbert-base",
+      "revision": "a986e004d2a7f2a1c2f5a3edef4e20604a974ed1",
+      "files": [
+        "config.json",
+        "pytorch_model.bin",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.txt",
+        "added_tokens.json",
+        "special_tokens_map.json"
+      ],
+      "pool": "mean"
+    },
+    "bge": {
+      "repo_id": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "files": [
+        "config.json",
+        "model.safetensors",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.txt",
+        "special_tokens_map.json",
+        "modules.json",
+        "1_Pooling/config.json"
+      ],
+      "pool": "cls"
+    }
+  },
+  "max_length_single": 64,
+  "max_length_pair": 128,
+  "train": {
+    "epochs": 2,
+    "batch_size": 64,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "grad_clip": 1.0,
+    "evals_per_epoch": 2,
+    "eval_batch_size": 256
+  },
+  "losses": {
+    "cosine_margin": 0.3,
+    "triplet_margin": 0.3,
+    "cosent_scale": 20.0,
+    "infonce_scale": 20.0
+  },
+  "retrieval": {
+    "rerank_top_k": 50,
+    "ks": [
+      1,
+      5,
+      10,
+      50
+    ],
+    "rerank_depths": [
+      5,
+      10,
+      20,
+      50
+    ]
+  },
+  "bootstrap": {
+    "repetitions": 2000
+  }
+}
