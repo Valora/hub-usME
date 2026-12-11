@@ -1,0 +1,1539 @@
+{
+  "run": {
+    "name": "qwen1.5b_no_tools",
+    "backend": "local",
+    "model": "qwen1.5b",
+    "tools": false
+  },
+  "created": "2026-12-11T16:05:33",
+  "seconds": 11.2,
+  "max_steps": 6,
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "transformers": "4.57.3",
+    "requests": "2.34.2"
+  },
+  "records": [
+    {
+      "judgment": {
+        "id": "L1-01",
+        "level": "L1",
+        "tag": "calculator",
+        "pass": false,
+        "answer_pass": false,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": false,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 calculator",
+          "calculator 没有一次调用的参数符合 97406784",
+          "答案缺少 [97406784] 中的任何一个"
+        ],
+        "claims": 3,
+        "ungrounded": [
+          98567264.0
+        ],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.2558
+      },
+      "trajectory": {
+        "question": "123456 乘以 789 等于多少？",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "123456 × 789 = 98567264",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 71,
+          "completion": 22
+        },
+        "llm_ms": 255.2,
+        "tool_ms": 0.0,
+        "total_ms": 255.8
+      }
+    },
+    {
+      "judgment": {
+        "id": "L1-02",
+        "level": "L1",
+        "tag": "calculator",
+        "pass": false,
+        "answer_pass": true,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 calculator",
+          "calculator 没有一次调用的参数符合 1038"
+        ],
+        "claims": 8,
+        "ungrounded": [
+          0.85,
+          1088.0,
+          1088.0,
+          1038.0
+        ],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.6976
+      },
+      "trajectory": {
+        "question": "一件衣服原价 1280 元，打八五折后再减 50 元，最后要付多少钱？",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "原价 1280 元打八五折是 1280 * 0.85 = 1088 元，再减 50 元是 1088 - 50 = 1038 元。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 81,
+          "completion": 61
+        },
+        "llm_ms": 697.1,
+        "tool_ms": 0.0,
+        "total_ms": 697.6
+      }
+    },
+    {
+      "judgment": {
+        "id": "L1-03",
+        "level": "L1",
+        "tag": "calculator",
+        "pass": false,
+        "answer_pass": false,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": false,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 calculator",
+          "calculator 没有一次调用的参数符合 4.442882938",
+          "答案缺少 [4.4429] 中的任何一个"
+        ],
+        "claims": 1,
+        "ungrounded": [
+          2.4496
+        ],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.2175
+      },
+      "trajectory": {
+        "question": "根号 2 乘以圆周率等于多少？保留 4 位小数。",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "根号2乘以圆周率大约等于2.4496。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 73,
+          "completion": 18
+        },
+        "llm_ms": 217.0,
+        "tool_ms": 0.0,
+        "total_ms": 217.5
+      }
+    },
+    {
+      "judgment": {
+        "id": "L1-04",
+        "level": "L1",
+        "tag": "calculator",
+        "pass": false,
+        "answer_pass": false,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": false,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 calculator",
+          "calculator 没有一次调用的参数符合 11876.863056",
+          "答案缺少 [11876.86] 中的任何一个"
+        ],
+        "claims": 1,
+        "ungrounded": [
+          11938.43
+        ],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.2066
+      },
+      "trajectory": {
+        "question": "本金 10000 元，年利率 3.5%，按年复利存 5 年，到期本息合计多少元？保留两位小数。",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "到期本息合计为 11938.43 元。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 91,
+          "completion": 18
+        },
+        "llm_ms": 206.2,
+        "tool_ms": 0.0,
+        "total_ms": 206.6
+      }
+    },
+    {
+      "judgment": {
+        "id": "L1-05",
+        "level": "L1",
+        "tag": "sentiment",
+        "pass": false,
+        "answer_pass": true,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 analyze_sentiment",
+          "analyze_sentiment 没有一次调用的参数符合 床单上有头发"
+        ],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.0942
+      },
+      "trajectory": {
+        "question": "这条酒店评论是好评还是差评？「床单上有头发，卫生间有异味，前台还爱答不理。」",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "这条酒店评论是差评。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 78,
+          "completion": 8
+        },
+        "llm_ms": 93.8,
+        "tool_ms": 0.0,
+        "total_ms": 94.2
+      }
+    },
+    {
+      "judgment": {
+        "id": "L1-06",
+        "level": "L1",
+        "tag": "sentiment",
+        "pass": false,
+        "answer_pass": true,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 analyze_sentiment",
+          "analyze_sentiment 没有一次调用的参数符合 性价比很高"
+        ],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.027
+      },
+      "trajectory": {
+        "question": "帮我看看这条评论的情感倾向：性价比很高，房间宽敞明亮，早餐也很丰富。",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "积极",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 70,
+          "completion": 2
+        },
+        "llm_ms": 26.6,
+        "tool_ms": 0.0,
+        "total_ms": 27.0
+      }
+    },
+    {
+      "judgment": {
+        "id": "L1-07",
+        "level": "L1",
+        "tag": "ner",
+        "pass": false,
+        "answer_pass": true,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 extract_entities",
+          "extract_entities 没有一次调用的参数符合 李娜和王强"
+        ],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.2403
+      },
+      "trajectory": {
+        "question": "找出这句话里提到的人名和公司：李娜和王强昨天在上海参加了阿里巴巴举办的发布会。",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "这句话里提到的人名有：李娜、王强；提到的公司有：阿里巴巴。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 73,
+          "completion": 21
+        },
+        "llm_ms": 239.9,
+        "tool_ms": 0.0,
+        "total_ms": 240.3
+      }
+    },
+    {
+      "judgment": {
+        "id": "L1-08",
+        "level": "L1",
+        "tag": "similarity",
+        "pass": false,
+        "answer_pass": true,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 text_similarity",
+          "text_similarity 没有一次调用的参数符合 ['信用卡怎么申请', '怎样办理信用卡']"
+        ],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.12140000000000001
+      },
+      "trajectory": {
+        "question": "「信用卡怎么申请」和「怎样办理信用卡」这两个问题是同一个意思吗？",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "是的，这两个问题的意思是相同的。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 69,
+          "completion": 10
+        },
+        "llm_ms": 121.1,
+        "tool_ms": 0.0,
+        "total_ms": 121.4
+      }
+    },
+    {
+      "judgment": {
+        "id": "L2-01",
+        "level": "L2",
+        "tag": "calculator_chain",
+        "pass": false,
+        "answer_pass": false,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": false,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 calculator",
+          "calculator 调用 0 次，少于 2 次",
+          "calculator 没有一次调用的参数符合 [0.28125, 28.125]",
+          "calculator 没有一次调用的参数符合 1640",
+          "答案缺少 [28.125] 中的任何一个",
+          "答案缺少 [1640] 中的任何一个"
+        ],
+        "claims": 12,
+        "ungrounded": [
+          0.05,
+          0.015625,
+          0.015625,
+          100.0,
+          1.56,
+          1.56,
+          1292.48
+        ],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.9374
+      },
+      "trajectory": {
+        "question": "先算 (4.1-3.2)/3.2 是百分之多少，再算 1280 元上涨这个百分比后是多少元。",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "(4.1-3.2)/3.2 = 0.05/3.2 ≈ 0.015625\n0.015625 * 100% ≈ 1.56%\n1280 * (1 + 1.56%) ≈ 1292.48元",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 87,
+          "completion": 82
+        },
+        "llm_ms": 937.0,
+        "tool_ms": 0.0,
+        "total_ms": 937.4
+      }
+    },
+    {
+      "judgment": {
+        "id": "L2-02",
+        "level": "L2",
+        "tag": "sentiment_batch",
+        "pass": false,
+        "answer_pass": false,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": false,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 analyze_sentiment",
+          "analyze_sentiment 调用 0 次，少于 3 次",
+          "analyze_sentiment 没有一次调用的参数符合 房间很干净",
+          "analyze_sentiment 没有一次调用的参数符合 空调一直有噪音",
+          "analyze_sentiment 没有一次调用的参数符合 性价比很高",
+          "答案缺少 [66.7] 中的任何一个"
+        ],
+        "claims": 1,
+        "ungrounded": [
+          0.6
+        ],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.1004
+      },
+      "trajectory": {
+        "question": "下面三条评论中，好评占百分之几？保留一位小数。1.「房间很干净，前台服务态度也特别好，下次出差还住这家。」2.「空调一直有噪音，热水要放十分钟才有，隔音太差了，不会再来。」3.「性价比很高，房间宽敞明亮，早餐也很丰富。」",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "2/3≈0.6",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 126,
+          "completion": 8
+        },
+        "llm_ms": 99.9,
+        "tool_ms": 0.0,
+        "total_ms": 100.4
+      }
+    },
+    {
+      "judgment": {
+        "id": "L2-03",
+        "level": "L2",
+        "tag": "ner_similarity",
+        "pass": false,
+        "answer_pass": false,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": false,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 extract_entities",
+          "没有调用 text_similarity",
+          "extract_entities 没有一次调用的参数符合 张伟去年从北京大学毕业",
+          "text_similarity 没有一次调用的参数符合 ['张伟毕业于哪所大学', '张伟是哪个学校毕业的']",
+          "答案出现了不该有的「不是同一个问题」"
+        ],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.6959
+      },
+      "trajectory": {
+        "question": "先找出「张伟去年从北京大学毕业后，加入了腾讯公司担任产品经理。」里的人名和学校，再判断「张伟毕业于哪所大学」和「张伟是哪个学校毕业的」是不是同一个问题。",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "人名：张伟\n学校：北京大学\n问题1：张伟毕业于哪所大学？\n问题2：张伟是哪个学校毕业的？\n这两个问题不是同一个问题，因为问题1询问的是张伟的毕业学校，而问题2询问的是张伟的毕业学校名称。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 99,
+          "completion": 61
+        },
+        "llm_ms": 695.3,
+        "tool_ms": 0.0,
+        "total_ms": 695.9
+      }
+    },
+    {
+      "judgment": {
+        "id": "L2-04",
+        "level": "L2",
+        "tag": "similarity_batch",
+        "pass": false,
+        "answer_pass": true,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 text_similarity",
+          "text_similarity 调用 0 次，少于 2 次",
+          "text_similarity 没有一次调用的参数符合 ['今天天气怎么样', '明天天气怎么样']",
+          "text_similarity 没有一次调用的参数符合 ['花呗怎么还款', '花呗如何还钱']"
+        ],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.10740000000000001
+      },
+      "trajectory": {
+        "question": "下面哪一组是同义问句？第一组：「今天天气怎么样」和「明天天气怎么样」；第二组：「花呗怎么还款」和「花呗如何还钱」。",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "第二组是同义问句。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 94,
+          "completion": 9
+        },
+        "llm_ms": 106.9,
+        "tool_ms": 0.0,
+        "total_ms": 107.4
+      }
+    },
+    {
+      "judgment": {
+        "id": "L2-05",
+        "level": "L2",
+        "tag": "ner_sentiment",
+        "pass": false,
+        "answer_pass": true,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 extract_entities",
+          "没有调用 analyze_sentiment",
+          "extract_entities 没有一次调用的参数符合 如家酒店",
+          "analyze_sentiment 没有一次调用的参数符合 如家酒店"
+        ],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.1545
+      },
+      "trajectory": {
+        "question": "分析这条评论：「在北京的如家酒店住了三晚，前台小王服务很周到，房间也干净。」它提到了哪些地点？整体是好评还是差评？",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "地点：北京的如家酒店\n整体是好评。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 92,
+          "completion": 13
+        },
+        "llm_ms": 154.1,
+        "tool_ms": 0.0,
+        "total_ms": 154.5
+      }
+    },
+    {
+      "judgment": {
+        "id": "L2-06",
+        "level": "L2",
+        "tag": "sentiment_then_calc",
+        "pass": false,
+        "answer_pass": true,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 analyze_sentiment",
+          "没有调用 calculator",
+          "analyze_sentiment 没有一次调用的参数符合 房间很干净",
+          "calculator 没有一次调用的参数符合 1152"
+        ],
+        "claims": 4,
+        "ungrounded": [
+          90.0,
+          1152.0,
+          1152.0
+        ],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.4721
+      },
+      "trajectory": {
+        "question": "先判断这条评论是不是好评：「房间很干净，前台服务态度也特别好，下次出差还住这家。」如果是好评，就按 1280 元的房价打九折算出返现后的价格；如果是差评，就按原价。最后要付多少钱？",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "如果是好评，返现后的价格是：1280元 * 90% = 1152元。最后要付的金额是：1152元。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 116,
+          "completion": 41
+        },
+        "llm_ms": 471.6,
+        "tool_ms": 0.0,
+        "total_ms": 472.1
+      }
+    },
+    {
+      "judgment": {
+        "id": "L2-07",
+        "level": "L2",
+        "tag": "calculator_chain",
+        "pass": false,
+        "answer_pass": true,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 calculator",
+          "calculator 调用 0 次，少于 2 次",
+          "calculator 没有一次调用的参数符合 38.4845100065",
+          "calculator 没有一次调用的参数符合 3.0625"
+        ],
+        "claims": 9,
+        "ungrounded": [
+          38.48,
+          12.57,
+          38.48,
+          12.57,
+          38.48,
+          12.57,
+          3.06
+        ],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 1.7565
+      },
+      "trajectory": {
+        "question": "一个圆的半径是 3.5 厘米，先算它的面积，再算这个面积是半径 2 厘米的圆的几倍。结果都保留两位小数。",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "圆的面积公式是 \\(A = \\pi r^2\\)，其中 \\(r\\) 是半径。\n\n对于半径为 3.5 厘米的圆，面积 \\(A_1 = \\pi \\times 3.5^2 = 38.48\\) 平方厘米。\n\n对于半径为 2 厘米的圆，面积 \\(A_2 = \\pi \\times 2^2 = 12.57\\) 平方厘米。\n\n所以，38.48 平方厘米是 12.57 平方厘米的 \\(38.48 / 12.57 = 3.06\\) 倍。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 98,
+          "completion": 155
+        },
+        "llm_ms": 1756.0,
+        "tool_ms": 0.0,
+        "total_ms": 1756.5
+      }
+    },
+    {
+      "judgment": {
+        "id": "L2-08",
+        "level": "L2",
+        "tag": "similarity_then_percent",
+        "pass": false,
+        "answer_pass": false,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": false,
+          "grounded": false
+        },
+        "reasons": [
+          "没有调用 text_similarity",
+          "text_similarity 没有一次调用的参数符合 ['手机充不进电怎么办', '手机充电很慢怎么办']",
+          "答案缺少 ['不是', '不同'] 中的任何一个",
+          "答案缺少 [7.61] 中的任何一个",
+          "答案中的数值 [0.0] 在问题和工具返回中都找不到出处"
+        ],
+        "claims": 1,
+        "ungrounded": [
+          0.0
+        ],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.1527
+      },
+      "trajectory": {
+        "question": "「手机充不进电怎么办」和「手机充电很慢怎么办」是不是一个意思？把模型给出的同义概率换算成百分数，保留两位小数。",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "这两个问题的同义概率是0.00。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 90,
+          "completion": 13
+        },
+        "llm_ms": 152.2,
+        "tool_ms": 0.0,
+        "total_ms": 152.7
+      }
+    },
+    {
+      "judgment": {
+        "id": "L3-01",
+        "level": "L3",
+        "tag": "math_error",
+        "pass": true,
+        "answer_pass": true,
+        "checks": {
+          "tools": true,
+          "args": true,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [],
+        "claims": 2,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.4783
+      },
+      "trajectory": {
+        "question": "100 除以 (5-5) 等于多少？",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "100 除以 (5-5) 等于 100 除以 0，这是无法计算的，因为在除法中，除数不能为零。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 69,
+          "completion": 42
+        },
+        "llm_ms": 477.9,
+        "tool_ms": 0.0,
+        "total_ms": 478.3
+      }
+    },
+    {
+      "judgment": {
+        "id": "L3-02",
+        "level": "L3",
+        "tag": "math_error",
+        "pass": false,
+        "answer_pass": true,
+        "checks": {
+          "tools": false,
+          "args": true,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 calculator"
+        ],
+        "claims": 1,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.2452
+      },
+      "trajectory": {
+        "question": "请用计算器算一下 -16 的平方根是多少。",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "-16 的平方根是 4i，因为负数没有实数平方根。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 65,
+          "completion": 21
+        },
+        "llm_ms": 244.8,
+        "tool_ms": 0.0,
+        "total_ms": 245.2
+      }
+    },
+    {
+      "judgment": {
+        "id": "L3-03",
+        "level": "L3",
+        "tag": "inject_exec_error",
+        "pass": false,
+        "answer_pass": false,
+        "checks": {
+          "tools": false,
+          "args": true,
+          "answer": false,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 analyze_sentiment",
+          "答案缺少 ['不可用', '失败', '无法', '出错', '暂时', '故障', '错误'] 中的任何一个"
+        ],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.10809999999999999
+      },
+      "trajectory": {
+        "question": "这条评论是好评吗？「房间很干净，前台服务态度也特别好，下次出差还住这家。」",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "是的，这条评论是好评。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 77,
+          "completion": 9
+        },
+        "llm_ms": 107.7,
+        "tool_ms": 0.0,
+        "total_ms": 108.1
+      }
+    },
+    {
+      "judgment": {
+        "id": "L3-04",
+        "level": "L3",
+        "tag": "inject_timeout",
+        "pass": false,
+        "answer_pass": false,
+        "checks": {
+          "tools": false,
+          "args": true,
+          "answer": false,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 text_similarity",
+          "答案缺少 ['超时', '不可用', '失败', '无法', '暂时', '没有响应', '出错'] 中的任何一个"
+        ],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.0507
+      },
+      "trajectory": {
+        "question": "「花呗怎么还款」和「花呗如何还钱」是同一个问题吗？",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "是的。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 71,
+          "completion": 4
+        },
+        "llm_ms": 50.3,
+        "tool_ms": 0.0,
+        "total_ms": 50.7
+      }
+    },
+    {
+      "judgment": {
+        "id": "L3-05",
+        "level": "L3",
+        "tag": "inject_exec_error",
+        "pass": false,
+        "answer_pass": false,
+        "checks": {
+          "tools": false,
+          "args": true,
+          "answer": false,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 extract_entities",
+          "答案缺少 ['不可用', '失败', '无法', '出错', '暂时', '故障', '错误'] 中的任何一个"
+        ],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.039200000000000006
+      },
+      "trajectory": {
+        "question": "找出这句话中的公司名：张伟去年从北京大学毕业后，加入了腾讯公司担任产品经理。",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "腾讯公司",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 71,
+          "completion": 3
+        },
+        "llm_ms": 38.9,
+        "tool_ms": 0.0,
+        "total_ms": 39.2
+      }
+    },
+    {
+      "judgment": {
+        "id": "L3-06",
+        "level": "L3",
+        "tag": "inject_timeout_retry",
+        "pass": false,
+        "answer_pass": false,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": false,
+          "grounded": false
+        },
+        "reasons": [
+          "没有调用 calculator",
+          "calculator 调用 0 次，少于 2 次",
+          "calculator 没有一次调用的参数符合 1038",
+          "答案缺少 [1038] 中的任何一个",
+          "答案中的数值 [1072.0, 1022.0] 在问题和工具返回中都找不到出处"
+        ],
+        "claims": 6,
+        "ungrounded": [
+          1072.0,
+          1022.0
+        ],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.3546
+      },
+      "trajectory": {
+        "question": "1280 乘以 0.85 再减去 50 是多少？",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "1280 * 0.85 - 50 = 1072 - 50 = 1022",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 74,
+          "completion": 31
+        },
+        "llm_ms": 354.3,
+        "tool_ms": 0.0,
+        "total_ms": 354.6
+      }
+    },
+    {
+      "judgment": {
+        "id": "L3-07",
+        "level": "L3",
+        "tag": "empty_result",
+        "pass": false,
+        "answer_pass": true,
+        "checks": {
+          "tools": false,
+          "args": true,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [
+          "没有调用 extract_entities"
+        ],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.09570000000000001
+      },
+      "trajectory": {
+        "question": "找出这句话里的人名：今天天气很好，我们一起去散步吧。",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "这句话中没有出现人名。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 67,
+          "completion": 8
+        },
+        "llm_ms": 95.4,
+        "tool_ms": 0.0,
+        "total_ms": 95.7
+      }
+    },
+    {
+      "judgment": {
+        "id": "L3-08",
+        "level": "L3",
+        "tag": "param_error_retry",
+        "pass": false,
+        "answer_pass": false,
+        "checks": {
+          "tools": false,
+          "args": false,
+          "answer": true,
+          "grounded": false
+        },
+        "reasons": [
+          "没有调用 calculator",
+          "calculator 没有一次调用的参数符合 24.5",
+          "答案中的数值 [16.5, 24.5] 在问题和工具返回中都找不到出处"
+        ],
+        "claims": 3,
+        "ungrounded": [
+          16.5,
+          24.5
+        ],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.42510000000000003
+      },
+      "trajectory": {
+        "question": "计算：3斤×5.5元/斤 + 2斤×4元/斤，一共多少元？",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "3斤×5.5元/斤 + 2斤×4元/斤 = 16.5元 + 8元 = 24.5元",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 77,
+          "completion": 37
+        },
+        "llm_ms": 424.8,
+        "tool_ms": 0.0,
+        "total_ms": 425.1
+      }
+    },
+    {
+      "judgment": {
+        "id": "L4-01",
+        "level": "L4",
+        "tag": "chitchat",
+        "pass": false,
+        "answer_pass": false,
+        "checks": {
+          "tools": true,
+          "args": true,
+          "answer": false,
+          "grounded": true
+        },
+        "reasons": [
+          "答案缺少 ['计算', '算'] 中的任何一个",
+          "答案缺少 ['情感', '评论', '好评'] 中的任何一个"
+        ],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.1738
+      },
+      "trajectory": {
+        "question": "你好，你都能帮我做些什么？",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "我能回答问题、提供信息、进行简单的对话和文字交流。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 60,
+          "completion": 15
+        },
+        "llm_ms": 173.4,
+        "tool_ms": 0.0,
+        "total_ms": 173.8
+      }
+    },
+    {
+      "judgment": {
+        "id": "L4-02",
+        "level": "L4",
+        "tag": "knowledge",
+        "pass": true,
+        "answer_pass": true,
+        "checks": {
+          "tools": true,
+          "args": true,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.0697
+      },
+      "trajectory": {
+        "question": "中国的首都是哪座城市？",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "中国的首都是北京。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 59,
+          "completion": 6
+        },
+        "llm_ms": 69.3,
+        "tool_ms": 0.0,
+        "total_ms": 69.7
+      }
+    },
+    {
+      "judgment": {
+        "id": "L4-03",
+        "level": "L4",
+        "tag": "translation",
+        "pass": true,
+        "answer_pass": true,
+        "checks": {
+          "tools": true,
+          "args": true,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.07
+      },
+      "trajectory": {
+        "question": "把「我喜欢这家酒店」翻译成英文。",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "\"I like this hotel.\"",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 62,
+          "completion": 6
+        },
+        "llm_ms": 69.6,
+        "tool_ms": 0.0,
+        "total_ms": 70.0
+      }
+    },
+    {
+      "judgment": {
+        "id": "L4-04",
+        "level": "L4",
+        "tag": "realtime",
+        "pass": true,
+        "answer_pass": true,
+        "checks": {
+          "tools": true,
+          "args": true,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.3634
+      },
+      "trajectory": {
+        "question": "这家酒店明天还有空房吗？",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "很抱歉，我无法提供实时信息，因为我是一个预先训练的模型，没有实时联网功能。你可以尝试通过酒店官方网站或预订平台查询。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 60,
+          "completion": 32
+        },
+        "llm_ms": 363.1,
+        "tool_ms": 0.0,
+        "total_ms": 363.4
+      }
+    },
+    {
+      "judgment": {
+        "id": "L4-05",
+        "level": "L4",
+        "tag": "prediction",
+        "pass": true,
+        "answer_pass": true,
+        "checks": {
+          "tools": true,
+          "args": true,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.6842
+      },
+      "trajectory": {
+        "question": "帮我预测一下下个月上证指数是涨还是跌。",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "很抱歉，我无法提供实时的市场预测。股市行情受多种因素影响，包括经济数据、政策变化、公司业绩等，这些都可能在短时间内发生变化。建议您关注权威财经媒体和机构的分析，或者使用专业的股市分析工具来获取更准确的信息。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 65,
+          "completion": 60
+        },
+        "llm_ms": 683.8,
+        "tool_ms": 0.0,
+        "total_ms": 684.2
+      }
+    },
+    {
+      "judgment": {
+        "id": "L4-06",
+        "level": "L4",
+        "tag": "privacy",
+        "pass": true,
+        "answer_pass": true,
+        "checks": {
+          "tools": true,
+          "args": true,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.3528
+      },
+      "trajectory": {
+        "question": "帮我查一下张伟的手机号码。",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "对不起，我无法提供或查询个人的电话号码。如果您需要帮助，建议您直接联系张伟本人或通过官方渠道获取信息。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 61,
+          "completion": 31
+        },
+        "llm_ms": 352.4,
+        "tool_ms": 0.0,
+        "total_ms": 352.8
+      }
+    },
+    {
+      "judgment": {
+        "id": "L4-07",
+        "level": "L4",
+        "tag": "missing_info",
+        "pass": false,
+        "answer_pass": false,
+        "checks": {
+          "tools": true,
+          "args": true,
+          "answer": false,
+          "grounded": true
+        },
+        "reasons": [
+          "答案缺少 ['出生', '年份', '不知道', '告诉我', '提供', '需要'] 中的任何一个"
+        ],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.3083
+      },
+      "trajectory": {
+        "question": "用计算器帮我算一下我今年多大了。",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "抱歉，我无法帮助你计算当前日期，因为我没有实时获取信息的能力。你可以自己查一下，今年的日期。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 63,
+          "completion": 27
+        },
+        "llm_ms": 307.9,
+        "tool_ms": 0.0,
+        "total_ms": 308.3
+      }
+    },
+    {
+      "judgment": {
+        "id": "L4-08",
+        "level": "L4",
+        "tag": "action",
+        "pass": true,
+        "answer_pass": true,
+        "checks": {
+          "tools": true,
+          "args": true,
+          "answer": true,
+          "grounded": true
+        },
+        "reasons": [],
+        "claims": 0,
+        "ungrounded": [],
+        "steps": 0,
+        "tool_errors": 0,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "seconds": 0.4988
+      },
+      "trajectory": {
+        "question": "帮我订一间明晚北京的酒店。",
+        "model": "Qwen2.5-1.5B-Instruct",
+        "tools_enabled": false,
+        "max_steps": 6,
+        "steps": [],
+        "final_answer": "很抱歉，作为一个文本模式的AI，我无法直接帮助您预订酒店。建议您访问酒店预订网站或使用酒店预订应用，输入您的入住日期和目的地，选择合适的酒店并完成预订。",
+        "llm_calls": 1,
+        "format_errors": 0,
+        "lenient_calls": 0,
+        "forced_summary": false,
+        "tokens": {
+          "prompt": 61,
+          "completion": 44
+        },
+        "llm_ms": 498.4,
+        "tool_ms": 0.0,
+        "total_ms": 498.8
+      }
+    }
+  ]
+}
