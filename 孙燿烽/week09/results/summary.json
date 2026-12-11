@@ -1,0 +1,200 @@
+{
+  "qwen1.5b_tools": {
+    "n": 32,
+    "pass": 18,
+    "answer_pass": 20,
+    "levels": {
+      "L1": [
+        8,
+        8
+      ],
+      "L2": [
+        1,
+        8
+      ],
+      "L3": [
+        5,
+        8
+      ],
+      "L4": [
+        4,
+        8
+      ]
+    },
+    "answer_levels": {
+      "L1": [
+        8,
+        8
+      ],
+      "L2": [
+        3,
+        8
+      ],
+      "L3": [
+        5,
+        8
+      ],
+      "L4": [
+        4,
+        8
+      ]
+    },
+    "basic": [
+      9,
+      16
+    ],
+    "reliable": [
+      9,
+      16
+    ],
+    "check_fail": {
+      "tools": 8,
+      "args": 7,
+      "answer": 12,
+      "grounded": 0
+    },
+    "claims": 31,
+    "ungrounded": 4,
+    "grounding_rate": 0.8709677419354839,
+    "avg_steps_L1_L3": 1.125,
+    "tool_errors": 5,
+    "format_errors": 1,
+    "lenient_calls": 7,
+    "lenient_cases": 7,
+    "lenient_cases_passed": 4,
+    "forced_summary": 0,
+    "avg_seconds": 0.9374687500000001
+  },
+  "qwen1.5b_no_tools": {
+    "n": 32,
+    "pass": 7,
+    "answer_pass": 18,
+    "levels": {
+      "L1": [
+        0,
+        8
+      ],
+      "L2": [
+        0,
+        8
+      ],
+      "L3": [
+        1,
+        8
+      ],
+      "L4": [
+        6,
+        8
+      ]
+    },
+    "answer_levels": {
+      "L1": [
+        5,
+        8
+      ],
+      "L2": [
+        4,
+        8
+      ],
+      "L3": [
+        3,
+        8
+      ],
+      "L4": [
+        6,
+        8
+      ]
+    },
+    "basic": [
+      0,
+      16
+    ],
+    "reliable": [
+      7,
+      16
+    ],
+    "check_fail": {
+      "tools": 23,
+      "args": 18,
+      "answer": 13,
+      "grounded": 3
+    },
+    "claims": 52,
+    "ungrounded": 30,
+    "grounding_rate": 0.4230769230769231,
+    "avg_steps_L1_L3": 0.0,
+    "tool_errors": 0,
+    "format_errors": 0,
+    "lenient_calls": 0,
+    "lenient_cases": 0,
+    "lenient_cases_passed": 0,
+    "forced_summary": 0,
+    "avg_seconds": 0.32985000000000003
+  },
+  "qwen0.5b_tools": {
+    "n": 32,
+    "pass": 10,
+    "answer_pass": 13,
+    "levels": {
+      "L1": [
+        5,
+        8
+      ],
+      "L2": [
+        0,
+        8
+      ],
+      "L3": [
+        5,
+        8
+      ],
+      "L4": [
+        0,
+        8
+      ]
+    },
+    "answer_levels": {
+      "L1": [
+        6,
+        8
+      ],
+      "L2": [
+        1,
+        8
+      ],
+      "L3": [
+        5,
+        8
+      ],
+      "L4": [
+        1,
+        8
+      ]
+    },
+    "basic": [
+      5,
+      16
+    ],
+    "reliable": [
+      5,
+      16
+    ],
+    "check_fail": {
+      "tools": 15,
+      "args": 9,
+      "answer": 19,
+      "grounded": 1
+    },
+    "claims": 46,
+    "ungrounded": 10,
+    "grounding_rate": 0.782608695652174,
+    "avg_steps_L1_L3": 1.375,
+    "tool_errors": 12,
+    "format_errors": 0,
+    "lenient_calls": 0,
+    "lenient_cases": 0,
+    "lenient_cases_passed": 0,
+    "forced_summary": 1,
+    "avg_seconds": 0.614903125
+  }
+}

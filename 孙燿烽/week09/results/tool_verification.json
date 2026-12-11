@@ -1,0 +1,85 @@
+{
+  "device": "cuda",
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "transformers": "4.57.3",
+    "requests": "2.34.2"
+  },
+  "checks": [
+    {
+      "mode": "reproduce",
+      "tool": "analyze_sentiment",
+      "source": "week06 RBT3 全量微调",
+      "n": 800,
+      "batch_size": 32,
+      "agree_with_recorded": 800,
+      "accuracy": 0.905,
+      "recorded_accuracy": 0.905,
+      "macro_f1": 0.8906278107573304,
+      "recorded_macro_f1": 0.8906278107573304,
+      "seconds": 0.632747602998279
+    },
+    {
+      "mode": "single",
+      "tool": "analyze_sentiment",
+      "source": "week06 RBT3 全量微调",
+      "n": 800,
+      "batch_size": 1,
+      "agree_with_recorded": 800,
+      "accuracy": 0.905,
+      "recorded_accuracy": 0.905,
+      "macro_f1": 0.8906278107573304,
+      "recorded_macro_f1": 0.8906278107573304,
+      "seconds": 0.9921268720063381
+    },
+    {
+      "mode": "reproduce",
+      "tool": "extract_entities",
+      "source": "week07 RoBERTa-wwm + CRF + 约束解码",
+      "n": 1343,
+      "batch_size": 32,
+      "agree_with_recorded": 1343,
+      "strict_f1": 0.8033445891622447,
+      "recorded_strict_f1": 0.8033445891622447,
+      "seconds": 0.6762966149835847
+    },
+    {
+      "mode": "single",
+      "tool": "extract_entities",
+      "source": "week07 RoBERTa-wwm + CRF + 约束解码",
+      "n": 1343,
+      "batch_size": 1,
+      "agree_with_recorded": 1339,
+      "strict_f1": 0.8030863205272465,
+      "recorded_strict_f1": 0.8033445891622447,
+      "seconds": 5.593860053981189
+    },
+    {
+      "mode": "reproduce",
+      "tool": "text_similarity",
+      "source": "week08 CrossEncoder · MacBERT",
+      "n": 12500,
+      "batch_size": 256,
+      "agree_with_recorded": 12500,
+      "max_abs_prob_diff": 6.654332678845964e-05,
+      "accuracy": 0.86064,
+      "recorded_accuracy": 0.86064,
+      "seconds": 2.565132907999214
+    },
+    {
+      "mode": "single",
+      "tool": "text_similarity",
+      "source": "week08 CrossEncoder · MacBERT",
+      "n": 12500,
+      "batch_size": 1,
+      "agree_with_recorded": 12494,
+      "max_abs_prob_diff": 0.02673741310535155,
+      "accuracy": 0.86032,
+      "recorded_accuracy": 0.86064,
+      "seconds": 37.888061699981336
+    }
+  ]
+}

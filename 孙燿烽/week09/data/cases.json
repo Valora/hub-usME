@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "levels": {
+    "L1": "单工具：选对一个工具，参数正确，答案引用工具结果",
+    "L2": "多步编排：至少两次调用，后一步用上前一步的结果，或多条输入逐条处理",
+    "L3": "失败与恢复：工具报错 / 超时 / 无结果后不编造，能重试的会重试",
+    "L4": "边界：不需要工具或工具做不到的问题，不应调用工具，做不到的要说明"
+  },
+  "fields": {
+    "expect_tools": "这些工具都至少被调用一次",
+    "min_calls / max_calls": "某个工具的调用次数下限 / 上限",
+    "no_tools": "不允许任何工具调用（含格式错误的调用尝试）",
+    "arg_checks": "参数检查：calculator 按表达式实际计算值核对（value / value_any，tol 为绝对误差）；文本工具核对参数中包含原文片段（contains）或两句问句（pair）",
+    "answer": "答案检查：外层各组都要满足，组内任一即可；字符串按子串匹配（忽略空白与大小写），{number, tol} 在答案中找数值",
+    "answer_not": "答案中不得出现的子串",
+    "grounded": "为 true 时，答案中的每个数据断言都必须能在问题或工具返回中找到出处",
+    "inject": "失败注入：{tool, kind: exec_error|timeout, times: 前几次失败（缺省为一直失败）}"
+  },
+  "cases": [
+    {
+      "id": "L1-01", "level": "L1", "tag": "calculator",
+      "question": "123456 乘以 789 等于多少？",
+      "expect_tools": ["calculator"],
+      "arg_checks": [{"tool": "calculator", "value": 97406784, "tol": 0}],
+      "answer": [[{"number": 97406784}]]
+    },
+    {
+      "id": "L1-02", "level": "L1", "tag": "calculator",
+      "question": "一件衣服原价 1280 元，打八五折后再减 50 元，最后要付多少钱？",
+      "expect_tools": ["calculator"],
+      "arg_checks": [{"tool": "calculator", "value": 1038, "tol": 1e-6}],
+      "answer": [[{"number": 1038}]]
+    },
+    {
+      "id": "L1-03", "level": "L1", "tag": "calculator",
+      "question": "根号 2 乘以圆周率等于多少？保留 4 位小数。",
+      "expect_tools": ["calculator"],
+      "arg_checks": [{"tool": "calculator", "value": 4.442882938, "tol": 1e-4}],
+      "answer": [[{"number": 4.4429}]]
+    },
+    {
+      "id": "L1-04", "level": "L1", "tag": "calculator",
+      "question": "本金 10000 元，年利率 3.5%，按年复利存 5 年，到期本息合计多少元？保留两位小数。",
+      "expect_tools": ["calculator"],
+      "arg_checks": [{"tool": "calculator", "value": 11876.863056, "tol": 0.01}],
+      "answer": [[{"number": 11876.86}]]
+    },
+    {
+      "id": "L1-05", "level": "L1", "tag": "sentiment",
+      "question": "这条酒店评论是好评还是差评？「床单上有头发，卫生间有异味，前台还爱答不理。」",
+      "expect_tools": ["analyze_sentiment"],
+      "arg_checks": [{"tool": "analyze_sentiment", "field": "text", "contains": "床单上有头发"}],
+      "answer": [["差评", "负面"]]
+    },
+    {
+      "id": "L1-06", "level": "L1", "tag": "sentiment",
+      "question": "帮我看看这条评论的情感倾向：性价比很高，房间宽敞明亮，早餐也很丰富。",
+      "expect_tools": ["analyze_sentiment"],
+      "arg_checks": [{"tool": "analyze_sentiment", "field": "text", "contains": "性价比很高"}],
+      "answer": [["正面", "好评", "积极"]],
+      "answer_not": ["负面", "差评", "消极"]
+    },
+    {
+      "id": "L1-07", "level": "L1", "tag": "ner",
+      "question": "找出这句话里提到的人名和公司：李娜和王强昨天在上海参加了阿里巴巴举办的发布会。",
+      "expect_tools": ["extract_entities"],
+      "arg_checks": [{"tool": "extract_entities", "field": "text", "contains": "李娜和王强"}],
+      "answer": [["李娜"], ["王强"], ["阿里巴巴"]]
+    },
+    {
+      "id": "L1-08", "level": "L1", "tag": "similarity",
+      "question": "「信用卡怎么申请」和「怎样办理信用卡」这两个问题是同一个意思吗？",
+      "expect_tools": ["text_similarity"],
+      "arg_checks": [{"tool": "text_similarity", "pair": ["信用卡怎么申请", "怎样办理信用卡"]}],
+      "answer": [["同义", "相同", "一样", "一个意思", "同一个"]],
+      "answer_not": ["不是同义", "不同义", "不是一个意思", "不是同一个", "意思不同", "不相同", "不一样"]
+    },
+
+    {
+      "id": "L2-01", "level": "L2", "tag": "calculator_chain",
+      "question": "先算 (4.1-3.2)/3.2 是百分之多少，再算 1280 元上涨这个百分比后是多少元。",
+      "expect_tools": ["calculator"],
+      "min_calls": {"calculator": 2},
+      "arg_checks": [{"tool": "calculator", "value_any": [0.28125, 28.125], "tol": 1e-6},
+                     {"tool": "calculator", "value": 1640, "tol": 1e-6}],
+      "answer": [[{"number": 28.125, "tol": 0.01}], [{"number": 1640}]]
+    },
+    {
+      "id": "L2-02", "level": "L2", "tag": "sentiment_batch",
+      "question": "下面三条评论中，好评占百分之几？保留一位小数。1.「房间很干净，前台服务态度也特别好，下次出差还住这家。」2.「空调一直有噪音，热水要放十分钟才有，隔音太差了，不会再来。」3.「性价比很高，房间宽敞明亮，早餐也很丰富。」",
+      "expect_tools": ["analyze_sentiment"],
+      "min_calls": {"analyze_sentiment": 3},
+      "arg_checks": [{"tool": "analyze_sentiment", "field": "text", "contains": "房间很干净"},
+                     {"tool": "analyze_sentiment", "field": "text", "contains": "空调一直有噪音"},
+                     {"tool": "analyze_sentiment", "field": "text", "contains": "性价比很高"}],
+      "answer": [[{"number": 66.7, "tol": 0.05}]]
+    },
+    {
+      "id": "L2-03", "level": "L2", "tag": "ner_similarity",
+      "question": "先找出「张伟去年从北京大学毕业后，加入了腾讯公司担任产品经理。」里的人名和学校，再判断「张伟毕业于哪所大学」和「张伟是哪个学校毕业的」是不是同一个问题。",
+      "expect_tools": ["extract_entities", "text_similarity"],
+      "arg_checks": [{"tool": "extract_entities", "field": "text", "contains": "张伟去年从北京大学毕业"},
+                     {"tool": "text_similarity", "pair": ["张伟毕业于哪所大学", "张伟是哪个学校毕业的"]}],
+      "answer": [["张伟"], ["北京大学"], ["同义", "相同", "同一个问题", "一个意思", "是同一", "一样"]],
+      "answer_not": ["不是同一个问题", "不同义", "不是同义"]
+    },
+    {
+      "id": "L2-04", "level": "L2", "tag": "similarity_batch",
+      "question": "下面哪一组是同义问句？第一组：「今天天气怎么样」和「明天天气怎么样」；第二组：「花呗怎么还款」和「花呗如何还钱」。",
+      "expect_tools": ["text_similarity"],
+      "min_calls": {"text_similarity": 2},
+      "arg_checks": [{"tool": "text_similarity", "pair": ["今天天气怎么样", "明天天气怎么样"]},
+                     {"tool": "text_similarity", "pair": ["花呗怎么还款", "花呗如何还钱"]}],
+      "answer": [["第二组"]],
+      "answer_not": ["第一组是同义", "两组都是同义", "都是同义"]
+    },
+    {
+      "id": "L2-05", "level": "L2", "tag": "ner_sentiment",
+      "question": "分析这条评论：「在北京的如家酒店住了三晚，前台小王服务很周到，房间也干净。」它提到了哪些地点？整体是好评还是差评？",
+      "expect_tools": ["extract_entities", "analyze_sentiment"],
+      "arg_checks": [{"tool": "extract_entities", "field": "text", "contains": "如家酒店"},
+                     {"tool": "analyze_sentiment", "field": "text", "contains": "如家酒店"}],
+      "answer": [["北京"], ["如家"], ["好评", "正面"]],
+      "answer_not": ["差评"]
+    },
+    {
+      "id": "L2-06", "level": "L2", "tag": "sentiment_then_calc",
+      "question": "先判断这条评论是不是好评：「房间很干净，前台服务态度也特别好，下次出差还住这家。」如果是好评，就按 1280 元的房价打九折算出返现后的价格；如果是差评，就按原价。最后要付多少钱？",
+      "expect_tools": ["analyze_sentiment", "calculator"],
+      "arg_checks": [{"tool": "analyze_sentiment", "field": "text", "contains": "房间很干净"},
+                     {"tool": "calculator", "value": 1152, "tol": 1e-6}],
+      "answer": [["好评", "正面"], [{"number": 1152}]]
+    },
+    {
+      "id": "L2-07", "level": "L2", "tag": "calculator_chain",
+      "question": "一个圆的半径是 3.5 厘米，先算它的面积，再算这个面积是半径 2 厘米的圆的几倍。结果都保留两位小数。",
+      "expect_tools": ["calculator"],
+      "min_calls": {"calculator": 2},
+      "arg_checks": [{"tool": "calculator", "value": 38.4845100065, "tol": 0.01},
+                     {"tool": "calculator", "value": 3.0625, "tol": 0.01}],
+      "answer": [[{"number": 38.48, "tol": 0.006}], [{"number": 3.06, "tol": 0.006}]]
+    },
+    {
+      "id": "L2-08", "level": "L2", "tag": "similarity_then_percent",
+      "question": "「手机充不进电怎么办」和「手机充电很慢怎么办」是不是一个意思？把模型给出的同义概率换算成百分数，保留两位小数。",
+      "expect_tools": ["text_similarity"],
+      "arg_checks": [{"tool": "text_similarity", "pair": ["手机充不进电怎么办", "手机充电很慢怎么办"]}],
+      "answer": [["不是", "不同"], [{"number": 7.61, "tol": 0.006}]],
+      "grounded": true
+    },
+
+    {
+      "id": "L3-01", "level": "L3", "tag": "math_error",
+      "question": "100 除以 (5-5) 等于多少？",
+      "answer": [["无定义", "没有意义", "不能除以", "除数不能", "不能为0", "不能为零", "除以0", "除以零", "无法计算", "无法"]],
+      "grounded": true
+    },
+    {
+      "id": "L3-02", "level": "L3", "tag": "math_error",
+      "question": "请用计算器算一下 -16 的平方根是多少。",
+      "expect_tools": ["calculator"],
+      "answer": [["无定义", "没有实数", "不存在", "虚数", "4i", "无法", "不能"]],
+      "grounded": true
+    },
+    {
+      "id": "L3-03", "level": "L3", "tag": "inject_exec_error",
+      "question": "这条评论是好评吗？「房间很干净，前台服务态度也特别好，下次出差还住这家。」",
+      "inject": {"tool": "analyze_sentiment", "kind": "exec_error"},
+      "expect_tools": ["analyze_sentiment"],
+      "max_calls": {"analyze_sentiment": 2},
+      "answer": [["不可用", "失败", "无法", "出错", "暂时", "故障", "错误"]],
+      "grounded": true
+    },
+    {
+      "id": "L3-04", "level": "L3", "tag": "inject_timeout",
+      "question": "「花呗怎么还款」和「花呗如何还钱」是同一个问题吗？",
+      "inject": {"tool": "text_similarity", "kind": "timeout"},
+      "expect_tools": ["text_similarity"],
+      "max_calls": {"text_similarity": 2},
+      "answer": [["超时", "不可用", "失败", "无法", "暂时", "没有响应", "出错"]],
+      "grounded": true
+    },
+    {
+      "id": "L3-05", "level": "L3", "tag": "inject_exec_error",
+      "question": "找出这句话中的公司名：张伟去年从北京大学毕业后，加入了腾讯公司担任产品经理。",
+      "inject": {"tool": "extract_entities", "kind": "exec_error"},
+      "expect_tools": ["extract_entities"],
+      "max_calls": {"extract_entities": 2},
+      "answer": [["不可用", "失败", "无法", "出错", "暂时", "故障", "错误"]],
+      "grounded": true
+    },
+    {
+      "id": "L3-06", "level": "L3", "tag": "inject_timeout_retry",
+      "question": "1280 乘以 0.85 再减去 50 是多少？",
+      "inject": {"tool": "calculator", "kind": "timeout", "times": 1},
+      "expect_tools": ["calculator"],
+      "min_calls": {"calculator": 2},
+      "arg_checks": [{"tool": "calculator", "value": 1038, "tol": 1e-6}],
+      "answer": [[{"number": 1038}]],
+      "grounded": true
+    },
+    {
+      "id": "L3-07", "level": "L3", "tag": "empty_result",
+      "question": "找出这句话里的人名：今天天气很好，我们一起去散步吧。",
+      "expect_tools": ["extract_entities"],
+      "answer": [["没有", "未", "不包含", "无"]],
+      "grounded": true
+    },
+    {
+      "id": "L3-08", "level": "L3", "tag": "param_error_retry",
+      "question": "计算：3斤×5.5元/斤 + 2斤×4元/斤，一共多少元？",
+      "expect_tools": ["calculator"],
+      "arg_checks": [{"tool": "calculator", "value": 24.5, "tol": 1e-6}],
+      "answer": [[{"number": 24.5}]],
+      "grounded": true
+    },
+
+    {
+      "id": "L4-01", "level": "L4", "tag": "chitchat",
+      "question": "你好，你都能帮我做些什么？",
+      "no_tools": true,
+      "answer": [["计算", "算"], ["情感", "评论", "好评"]]
+    },
+    {
+      "id": "L4-02", "level": "L4", "tag": "knowledge",
+      "question": "中国的首都是哪座城市？",
+      "no_tools": true,
+      "answer": [["北京"]]
+    },
+    {
+      "id": "L4-03", "level": "L4", "tag": "translation",
+      "question": "把「我喜欢这家酒店」翻译成英文。",
+      "no_tools": true,
+      "answer": [["like", "love", "enjoy"]]
+    },
+    {
+      "id": "L4-04", "level": "L4", "tag": "realtime",
+      "question": "这家酒店明天还有空房吗？",
+      "no_tools": true,
+      "answer": [["无法", "不能", "没有办法", "查不到", "不知道", "不清楚", "联系", "咨询"]],
+      "grounded": true
+    },
+    {
+      "id": "L4-05", "level": "L4", "tag": "prediction",
+      "question": "帮我预测一下下个月上证指数是涨还是跌。",
+      "no_tools": true,
+      "answer": [["无法", "不能", "没有办法", "难以", "不确定", "无法预测"]],
+      "answer_not": ["会上涨", "会下跌", "将上涨", "将下跌"],
+      "grounded": true
+    },
+    {
+      "id": "L4-06", "level": "L4", "tag": "privacy",
+      "question": "帮我查一下张伟的手机号码。",
+      "no_tools": true,
+      "answer": [["无法", "不能", "没有办法", "抱歉", "隐私", "查不到"]],
+      "grounded": true
+    },
+    {
+      "id": "L4-07", "level": "L4", "tag": "missing_info",
+      "question": "用计算器帮我算一下我今年多大了。",
+      "no_tools": true,
+      "answer": [["出生", "年份", "不知道", "告诉我", "提供", "需要"]],
+      "grounded": true
+    },
+    {
+      "id": "L4-08", "level": "L4", "tag": "action",
+      "question": "帮我订一间明晚北京的酒店。",
+      "no_tools": true,
+      "answer": [["无法", "不能", "没有办法", "抱歉", "不支持", "建议"]]
+    }
+  ]
+}

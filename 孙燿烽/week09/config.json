@@ -1,0 +1,49 @@
+{
+  "device": "auto",
+  "llm": {
+    "local_models": {
+      "qwen1.5b": "../week07/.cache/Qwen2.5-1.5B-Instruct",
+      "qwen0.5b": "../week06/.cache/Qwen2.5-0.5B-Instruct"
+    },
+    "default_local": "qwen1.5b",
+    "max_new_tokens": 512,
+    "api": {
+      "base_url": "https://api.deepseek.com",
+      "model": "deepseek-flash",
+      "max_tokens": 1024,
+      "timeout_seconds": 60,
+      "retries": 3,
+      "extra_body": {"thinking": {"type": "disabled"}}
+    }
+  },
+  "agent": {
+    "max_steps": 6
+  },
+  "tools": {
+    "sentiment": {
+      "checkpoint": "../week06/checkpoints/rbt3",
+      "max_chars": 200,
+      "reference": {"result": "../week06/results/rbt3.json", "test": "../week06/data/test.jsonl"}
+    },
+    "ner": {
+      "checkpoint": "../week07/checkpoints/roberta_crf.pt",
+      "encoder": "../week07/.cache/chinese-roberta-wwm-ext",
+      "reference": {"result": "../week07/results/roberta_crf_constrained.json", "test": "../week07/data/test.jsonl"}
+    },
+    "similarity": {
+      "checkpoint": "../week08/checkpoints/cross_macbert.pt",
+      "encoder": "../week08/.cache/models/chinese-macbert-base",
+      "max_length": 128,
+      "threshold": 0.5,
+      "reference": {"result": "../week08/results/cross_macbert.json", "test": "../week08/data/test.jsonl"}
+    }
+  },
+  "eval": {
+    "cases": "data/cases.json",
+    "runs": [
+      {"name": "qwen1.5b_tools", "backend": "local", "model": "qwen1.5b", "tools": true},
+      {"name": "qwen1.5b_no_tools", "backend": "local", "model": "qwen1.5b", "tools": false},
+      {"name": "qwen0.5b_tools", "backend": "local", "model": "qwen0.5b", "tools": true}
+    ]
+  }
+}
