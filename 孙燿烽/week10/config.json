@@ -1,0 +1,23 @@
+{
+  "llm": {
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "max_tokens": 2048,
+    "timeout_seconds": 90,
+    "retries": 3,
+    "extra_body": {"thinking": {"type": "disabled"}}
+  },
+  "agent": {
+    "max_steps": 8
+  },
+  "search": {
+    "providers": ["bing", "tavily"],
+    "num_results": 6,
+    "timeout_seconds": 12
+  },
+  "fetch": {
+    "chunk_chars": 3000,
+    "max_bytes": 3000000,
+    "timeout_seconds": 15
+  }
+}
