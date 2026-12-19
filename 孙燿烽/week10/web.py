@@ -103,9 +103,19 @@ def check_public_url(url):
         _check_ip(ipaddress.ip_address(info[4][0].split("%")[0]), host)
 
 
+def _via_proxy(conn):
+    """这一条连接是否经过 HTTP 代理：HTTPS 走 CONNECT 隧道时有 _tunnel_host；
+    普通 HTTP 走代理时，连接目标就是代理主机。被 no_proxy 排除、直连的请求两者都不满足。"""
+    if conn._tunnel_host:
+        return True
+    proxy_hosts = {urllib.parse.urlsplit(v).hostname for v in urllib.request.getproxies().values()
+                   if isinstance(v, str) and "://" in v}
+    return conn.host in proxy_hosts
+
+
 def _peer_check(conn):
-    # 配置了 HTTP 代理时，对端是代理本身（常在本机），没法用对端地址判断；此时只靠预检。
-    if conn._tunnel_host or urllib.request.getproxies():
+    # 只有这条连接确实经过代理时才跳过：此时对端是代理本身（常在本机），没法用对端地址判断，只靠预检。
+    if _via_proxy(conn):
         return
     peer = conn.sock.getpeername()[0]
     _check_ip(ipaddress.ip_address(peer.split("%")[0]), conn.host)

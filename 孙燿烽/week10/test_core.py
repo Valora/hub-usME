@@ -114,6 +114,16 @@ class SafetyTest(unittest.TestCase):
                 web._peer_check(conn)
             conn.sock.getpeername.return_value = ("204.79.197.200", 443)
             web._peer_check(conn)
+        # 设置了代理、但这条连接是直连（被 no_proxy 排除）：仍然要检查对端
+        conn.sock.getpeername.return_value = ("127.0.0.1", 80)
+        with mock.patch("urllib.request.getproxies", return_value={"http": "http://127.0.0.1:7890"}):
+            with self.assertRaises(web.WebError):
+                web._peer_check(conn)
+            proxied = mock.Mock(_tunnel_host=None, host="127.0.0.1")   # 普通 HTTP 经代理：连接目标就是代理
+            proxied.sock.getpeername.return_value = ("127.0.0.1", 7890)
+            web._peer_check(proxied)
+            tunneled = mock.Mock(_tunnel_host="a.com", host="127.0.0.1")   # HTTPS 经代理隧道
+            web._peer_check(tunneled)
 
     def test_strip_controls(self):
         self.assertEqual(web.strip_controls("a\x1b[2J\x07b\n\tc\x9b"), "a[2Jb\n\tc")   # 去掉 ESC 后剩下的只是普通字符
