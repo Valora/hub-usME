@@ -9,6 +9,7 @@
 
 import base64
 import html
+import http.client
 import ipaddress
 import json
 import os
@@ -25,9 +26,18 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 HEADERS = {"User-Agent": UA, "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8"}
 
-# Clash / Surge 等代理的 fake-ip 模式会把所有域名解析到 198.18.0.0/15（基准测试保留段），
-# 它不是 is_global，但实际流量走代理出公网，所以单独放行；其余内网、本机地址一律拒绝。
+# Clash / Surge 等代理的 fake-ip 模式会把所有域名解析到 198.18.0.0/15（基准测试保留段），流量实际走代理出公网。
+# 这一段只在「确实处于 fake-ip 模式」时放行，且只放行域名、不放行直接写 IP 的链接；其余非公网地址一律拒绝。
 _FAKE_IP = ipaddress.ip_network("198.18.0.0/15")
+_FAKE_IP_PROBE = "cn.bing.com"
+_fake_ip_active = None
+
+_CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")
+
+
+def strip_controls(text):
+    """去掉 C0/C1 控制字符（保留换行和制表符）：网页里的终端转义序列不能原样打印出来，也不该喂给模型。"""
+    return _CONTROL.sub("", text)
 
 
 class WebError(Exception):
@@ -42,8 +52,42 @@ class WebError(Exception):
 # ---------------------------------------------------------------- HTTP
 
 
+def fake_ip_active():
+    """用一个公网域名探测：它被解析到 198.18.0.0/15，说明本机代理处于 fake-ip 模式。结果缓存。"""
+    global _fake_ip_active
+    if _fake_ip_active is None:
+        try:
+            addrs = {ipaddress.ip_address(i[4][0].split("%")[0])
+                     for i in socket.getaddrinfo(_FAKE_IP_PROBE, 443, proto=socket.IPPROTO_TCP)}
+            _fake_ip_active = bool(addrs) and all(a in _FAKE_IP for a in addrs)
+        except (socket.gaierror, ValueError):
+            _fake_ip_active = False
+    return _fake_ip_active
+
+
+def _is_ip_literal(host):
+    try:
+        ipaddress.ip_address(host)
+        return True
+    except ValueError:
+        return False
+
+
+def _check_ip(ip, host):
+    ip = getattr(ip, "ipv4_mapped", None) or ip
+    if ip.is_global:
+        return
+    if ip in _FAKE_IP and not _is_ip_literal(host) and fake_ip_active():
+        return
+    raise WebError("param_error", f"{host} 指向内网或本机地址（{ip}），不允许访问")
+
+
 def check_public_url(url):
-    """只允许访问公网的 http(s) 地址，防止模型被诱导去读本机或内网服务。"""
+    """只允许访问公网的 http(s) 地址，防止模型被诱导去读本机或内网服务。
+
+    这里是连接前的预检（给出清楚的错误信息）；真正的保证是连接建立后对对端 IP 的检查（_peer_check），
+    否则 DNS 重绑定可以让预检和实际连接解析到不同的地址。
+    """
     parts = urllib.parse.urlsplit(url)
     if parts.scheme not in ("http", "https"):
         raise WebError("param_error", f"只支持 http/https 链接，收到的是 {parts.scheme or '无协议'}")
@@ -56,9 +100,37 @@ def check_public_url(url):
     except socket.gaierror:
         raise WebError("exec_error", f"域名 {host} 无法解析，可能拼错了或网站已不存在") from None
     for info in infos:
-        ip = ipaddress.ip_address(info[4][0].split("%")[0])
-        if not ip.is_global and ip not in _FAKE_IP:
-            raise WebError("param_error", f"{host} 指向内网或本机地址（{ip}），不允许访问")
+        _check_ip(ipaddress.ip_address(info[4][0].split("%")[0]), host)
+
+
+def _peer_check(conn):
+    # 配置了 HTTP 代理时，对端是代理本身（常在本机），没法用对端地址判断；此时只靠预检。
+    if conn._tunnel_host or urllib.request.getproxies():
+        return
+    peer = conn.sock.getpeername()[0]
+    _check_ip(ipaddress.ip_address(peer.split("%")[0]), conn.host)
+
+
+class _CheckedHTTPConnection(http.client.HTTPConnection):
+    def connect(self):
+        super().connect()
+        _peer_check(self)
+
+
+class _CheckedHTTPSConnection(http.client.HTTPSConnection):
+    def connect(self):
+        super().connect()
+        _peer_check(self)
+
+
+class _CheckedHTTPHandler(urllib.request.HTTPHandler):
+    def http_open(self, req):
+        return self.do_open(_CheckedHTTPConnection, req)
+
+
+class _CheckedHTTPSHandler(urllib.request.HTTPSHandler):
+    def https_open(self, req):
+        return self.do_open(_CheckedHTTPSConnection, req, context=self._context)
 
 
 class _CheckedRedirect(urllib.request.HTTPRedirectHandler):
@@ -69,7 +141,9 @@ class _CheckedRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-_OPENER = urllib.request.build_opener(_CheckedRedirect)
+# 打开模型给的链接用受检的 opener；搜索接口（必应、Tavily）地址是写死的，用普通 opener
+_CHECKED_OPENER = urllib.request.build_opener(_CheckedHTTPHandler, _CheckedHTTPSHandler, _CheckedRedirect)
+_PLAIN_OPENER = urllib.request.build_opener()
 
 
 @dataclass
@@ -85,8 +159,9 @@ def http_request(url, *, timeout, max_bytes=3_000_000, data=None, headers=None, 
     if check:
         check_public_url(url)
     req = urllib.request.Request(url, data=data, headers=HEADERS | (headers or {}))
+    opener = _CHECKED_OPENER if check else _PLAIN_OPENER
     try:
-        with _OPENER.open(req, timeout=timeout) as resp:
+        with opener.open(req, timeout=timeout) as resp:
             body = resp.read(max_bytes + 1)
             return Response(resp.geturl(), resp.headers.get_content_type(), resp.headers.get_content_charset(),
                             body[:max_bytes], len(body) > max_bytes)
@@ -98,6 +173,8 @@ def http_request(url, *, timeout, max_bytes=3_000_000, data=None, headers=None, 
     except (TimeoutError, socket.timeout):
         raise WebError("timeout", f"{timeout} 秒内没有响应") from None
     except urllib.error.URLError as e:
+        if isinstance(e.reason, WebError):
+            raise e.reason from None
         if isinstance(e.reason, (TimeoutError, socket.timeout)):
             raise WebError("timeout", f"{timeout} 秒内没有响应") from None
         raise WebError("exec_error", f"连接失败：{e.reason}") from None
@@ -135,7 +212,7 @@ class SearchResult:
 
 def _clean(fragment):
     text = re.sub(r"<[^>]+>", "", fragment)
-    return re.sub(r"\s+", " ", html.unescape(text)).strip()
+    return re.sub(r"\s+", " ", strip_controls(html.unescape(text))).strip()
 
 
 def _bing_target(href):
@@ -195,7 +272,7 @@ def search_tavily(query, num, timeout):
         items = json.loads(decode(resp)).get("results", [])
     except json.JSONDecodeError:
         raise WebError("exec_error", "Tavily 返回的不是 JSON") from None
-    return [SearchResult(i.get("title", ""), i.get("url", ""), re.sub(r"\s+", " ", i.get("content", ""))[:300])
+    return [SearchResult(_clean(i.get("title", "")), i.get("url", ""), _clean(i.get("content", ""))[:300])
             for i in items if i.get("url")]
 
 
@@ -319,7 +396,7 @@ def fetch(url, timeout, max_bytes):
         title, text = "", decode(resp).strip()
     else:
         raise WebError("exec_error", f"这个链接是 {ctype} 文件，不是网页，工具读不了")
-    return {"url": resp.url, "title": title, "text": text, "truncated": resp.truncated}
+    return {"url": resp.url, "title": strip_controls(title), "text": strip_controls(text), "truncated": resp.truncated}
 
 
 if __name__ == "__main__":

@@ -9,6 +9,7 @@
 dispatch 永不抛异常：失败也要变成文字回填给模型，循环才能看到「失败后模型怎么做」。
 """
 
+import re
 import time
 from datetime import datetime, timedelta, timezone
 
@@ -79,6 +80,14 @@ def fail(tag, kind, reason):
     return result(False, "\n".join(lines), kind)
 
 
+_URL = re.compile(r"https?://[^\s<>\"'，。；、）)】]+")
+
+
+def _norm(url):
+    """比较链接时忽略 #锚点和结尾的 /，模型抄链接时常有这类差别。"""
+    return url.split("#", 1)[0].rstrip("/")
+
+
 def now_beijing():
     return datetime.now(BEIJING)
 
@@ -100,6 +109,12 @@ class Registry:
     def __init__(self, cfg):
         self.cfg = cfg
         self._pages = {}   # url → 抓取结果；分段读同一页时不重复下载
+        self._allowed = set()   # fetch_page 只能打开这里的链接：搜索结果里出现过的、用户消息里给出的
+
+    def allow_urls_in(self, text):
+        """把用户消息里的链接加入白名单。agent 每收到一个用户问题调用一次。"""
+        for url in _URL.findall(text or ""):
+            self._allowed.add(_norm(url))
 
     def specs(self):
         return TOOL_SPECS
@@ -151,6 +166,7 @@ class Registry:
                          "请换一种写法再搜（主题词放前面、去掉修饰词、年份放后面），不要用这些结果回答。")
         lines.append("说明：摘要只是网页片段，开头的日期是网页发布时间，可能过时或不完整。"
                      "需要具体数字、日期或细节时，用 fetch_page 打开最相关的链接核实；回答时注明引用了哪些链接。")
+        self._allowed.update(_norm(r.url) for r in found)
         data = {"source": source, "results": [vars(r) for r in found]}
         return result(True, "\n".join(lines), None, data)
 
@@ -167,6 +183,11 @@ class Registry:
         if not url.startswith(("http://", "https://")):
             return fail("读取网页", "param_error",
                         f"{url!r} 不是完整网址。只能打开以 http:// 或 https:// 开头、在搜索结果里出现过的链接")
+        if _norm(url) not in self._allowed:
+            # 防提示注入：恶意网页可能诱导模型去打开 https://攻击者/?q=<对话内容>，把信息带出去
+            return fail("读取网页", "param_error",
+                        f"{url} 没有出现在搜索结果或用户消息里。fetch_page 只能打开这两处出现过的链接，"
+                        "请照抄搜索结果中的链接；需要别的网页就先用 web_search 搜索")
         page = self._pages.get(url)
         if page is None:
             try:

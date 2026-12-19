@@ -13,6 +13,7 @@ from pathlib import Path
 from agent import run_agent
 from llm import DeepSeekAPI, FatalAPIError
 from tools import Registry
+from web import strip_controls
 
 ROOT = Path(__file__).resolve().parent
 
@@ -23,11 +24,11 @@ def make_printer(verbose):
             return
         s = event["step"]
         if s["thought"]:
-            print(f"  思考：{s['thought']}")
+            print(f"  思考：{strip_controls(s['thought'])}")
         flag = "✓" if s["ok"] and not s["error_type"] else ("∅ 无结果" if s["ok"] else f"✗ {s['error_type']}")
         args = s["args"] if s["args"] is not None else s["raw_args"]
         print(f"[{s['step']}] {s['tool']} {json.dumps(args, ensure_ascii=False)}  {flag}  {s['latency_ms']:.0f} ms")
-        lines = s["observation"].splitlines()
+        lines = strip_controls(s["observation"]).splitlines()
         shown = lines if verbose else lines[:6]
         for line in shown:
             print("    │ " + (line if verbose or len(line) <= 120 else line[:120] + "…"))
@@ -61,7 +62,7 @@ def main():
     def ask(question, history):
         traj = run_agent(question, llm, registry, history=history, tools_enabled=not args.no_tools,
                          max_steps=max_steps, emit=show)
-        print("\n" + traj["final_answer"] + "\n\n" + summary(traj))
+        print("\n" + strip_controls(traj["final_answer"]) + "\n\n" + summary(traj))
         return traj
 
     try:

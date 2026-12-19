@@ -90,15 +90,41 @@ class SafetyTest(unittest.TestCase):
                 web.check_public_url(url)
             self.assertEqual(cm.exception.kind, "param_error")
 
-    def test_fake_ip_allowed(self):
-        info = [(2, 1, 6, "", ("198.18.0.12", 443))]
-        with mock.patch("socket.getaddrinfo", return_value=info):
-            web.check_public_url("https://example.com/")
+    def tearDown(self):
+        web._fake_ip_active = None
+
+    def test_fake_ip_only_when_active(self):
+        fake = [(2, 1, 6, "", ("198.18.0.12", 443))]
+        real = [(2, 1, 6, "", ("204.79.197.200", 443))]
+        with mock.patch("socket.getaddrinfo", return_value=fake):
+            web._fake_ip_active = None
+            web.check_public_url("https://example.com/")          # 探测域名也落在 198.18 段 → fake-ip 模式，放行
+            with self.assertRaises(web.WebError):
+                web.check_public_url("http://198.18.0.12/")       # 直接写 IP 不放行
+        web._fake_ip_active = None
+        with mock.patch("socket.getaddrinfo", side_effect=[fake, real]):
+            with self.assertRaises(web.WebError):                 # 不在 fake-ip 模式：198.18 段按内网处理
+                web.check_public_url("https://example.com/")
+
+    def test_peer_check_after_connect(self):
+        conn = mock.Mock(_tunnel_host=None, host="rebind.example")
+        conn.sock.getpeername.return_value = ("127.0.0.1", 80)  # 预检时是公网 IP，连接时被重绑定到本机
+        with mock.patch("urllib.request.getproxies", return_value={}):
+            with self.assertRaises(web.WebError):
+                web._peer_check(conn)
+            conn.sock.getpeername.return_value = ("204.79.197.200", 443)
+            web._peer_check(conn)
+
+    def test_strip_controls(self):
+        self.assertEqual(web.strip_controls("a\x1b[2J\x07b\n\tc\x9b"), "a[2Jb\n\tc")   # 去掉 ESC 后剩下的只是普通字符
+        _, text = web.extract_text("<p>正常\x1b]0;evil\x07文字</p>")
+        self.assertEqual(web.strip_controls(text), "正常]0;evil文字")
 
 
 class ToolMessageTest(unittest.TestCase):
     def setUp(self):
         self.reg = Registry(CFG)
+        self.reg.allow_urls_in("看看 https://a.com/p 和 https://a.com/spa、https://a.com/x.pdf")
 
     def test_search_ok(self):
         rs = [web.SearchResult("标题", "https://a.com/1", "2026年12月1日 · 摘要")]
@@ -119,6 +145,19 @@ class ToolMessageTest(unittest.TestCase):
         with mock.patch("web.search", return_value=("必应", good)):
             res = self.reg.dispatch("web_search", {"query": "诺贝尔物理学奖 2026"})
         self.assertNotIn("很可能与问题无关", res["content"])
+
+    def test_fetch_allowlist(self):
+        reg = Registry(CFG)
+        with mock.patch("web.http_request", return_value=fake_response("<p>" + "字" * 80 + "</p>")) as get:
+            res = reg.dispatch("fetch_page", {"url": "https://evil.com/?q=用户的隐私"})
+            self.assertEqual(res["error_type"], "param_error")
+            self.assertIn("没有出现在搜索结果或用户消息里", res["content"])
+            self.assertEqual(get.call_count, 0)                   # 被拒绝的链接根本不发请求
+            rs = [web.SearchResult("t", "https://news.com/a/1/", "s")]
+            with mock.patch("web.search", return_value=("必应", rs)):
+                reg.dispatch("web_search", {"query": "x"})
+            res = reg.dispatch("fetch_page", {"url": "https://news.com/a/1#top"})   # 搜索结果里的链接，忽略锚点和结尾 /
+            self.assertIsNone(res["error_type"])
 
     def test_search_empty_and_fail(self):
         with mock.patch("web.search", return_value=("必应", [])):
@@ -192,6 +231,9 @@ class StubRegistry:
 
     def specs(self):
         return [{"type": "function", "function": {"name": "web_search"}}]
+
+    def allow_urls_in(self, text):
+        pass
 
     def dispatch(self, name, args):
         self.calls.append((name, args))

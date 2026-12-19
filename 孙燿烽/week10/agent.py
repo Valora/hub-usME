@@ -38,6 +38,7 @@ def run_agent(question, llm, registry, *, history=None, tools_enabled=True, max_
     """跑一个问题，返回轨迹 dict。history 是之前几轮的 [user, assistant, ...] 消息，用于多轮追问。"""
     emit = emit or (lambda _event: None)
     tools = registry.specs() if tools_enabled else None
+    registry.allow_urls_in(question)   # 用户给的链接允许直接打开
     t = now_beijing()
     now = t.strftime("%Y-%m-%d %H:%M") + "，星期" + "一二三四五六日"[t.weekday()]
     system = (SYSTEM_PROMPT if tools_enabled else SYSTEM_PROMPT_NO_TOOLS).format(now=now, max_steps=max_steps)
