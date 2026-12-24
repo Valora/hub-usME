@@ -1,0 +1,39 @@
+{
+  "question": "data/demo_train.jsonl 和 data/demo_test.jsonl 能直接拿去训练吗？",
+  "harness": "Claude Code",
+  "steps": [
+    {
+      "tool": "Skill",
+      "args": {
+        "skill": "week11:dataset-check",
+        "args": "data/demo_train.jsonl data/demo_test.jsonl"
+      }
+    },
+    {
+      "tool": "Bash",
+      "args": {
+        "command": "python3 skills/dataset-check/scripts/check_dataset.py data/demo_train.jsonl data/demo_test.jsonl",
+        "description": "Run dataset quality check on train and test files"
+      }
+    },
+    {
+      "tool": "Read",
+      "args": {
+        "file_path": "skills/dataset-check/references/fix-guide.md"
+      }
+    },
+    {
+      "tool": "Read",
+      "args": {
+        "file_path": "data/demo_train.jsonl"
+      }
+    },
+    {
+      "tool": "Read",
+      "args": {
+        "file_path": "data/demo_test.jsonl"
+      }
+    }
+  ],
+  "final_answer": "**结论：修复后再训练。** 最严重的是训练集和测试集有重复文本，现在训练出来的测试分数会虚高，不可信。\n\n| 问题 | 文件 | 数量 | 例子（行号） |\n|---|---|---|---|\n| 训练/测试泄漏 | train 与 test | 2 条，占测试集 33.33% | train 第 4 行 = test 第 4 行；train 第 7 行 = test 第 2 行 |\n| 标签冲突 | train | 1 组 | 第 6、13 行，「价格有点贵，但是位置确实好」同时标了正面和负面 |\n| 坏行 | train | 1 行 | 第 14 行，行尾少了 `}` |\n| 空文本 | train | 1 行 | 第 5 行 |\n| 缺标签 | train | 1 行 | 第 19 行，「卫生间的灯一直闪」 |\n| 重复 | train | 多余 1 行 | 第 9 行，与第 2 行相同 |\n| 类别不均衡 | train | 正面 17 : 负面 3（5.7 倍） | 无 |\n\n**修复顺序**（都只改训练集，每修完一步重跑一次脚本）：\n\n1. **坏行、空文本、缺标签**：第 14 行补上 `}`，第 5 行删除，第 19 行补标（看内容应为负面，请你确认）。坏行占 1/23，超过了 1%，如果文件是程序导出的，还要查一下导出流程。\n2. **标签冲突**：第 6、13 行褒贬都有，需要人工定一个标签，只留一条；定不下来就两条都删，不要随便保留第一条。\n3. **重复**：删掉第 9 行。\n4. **泄漏**：删掉**训练集**的第 4、7 行，测试集不动，这样新旧模型的分数还能比较。之前用这份数据跑过的分数要作废，重新训练和评测。\n5. **类别不均衡**：不算错误，但修完后负面仍然只有 3～4 条，最好补充一些负面样本。评测要看 macro-F1 和负面类的召回率，不能只看准确率。\n\n另外，修完后训练集只剩 17～18 条，测试集也只有 6 条（错一条准确率就差约 17 个百分点）。这个量适合跑通流程，分数说明不了模型好坏。\n\n脚本只比对完全相同的文本，查不出改写、近似重复和标错的标签。\n\n我没有改动任何文件。需要的话，我可以按上面的步骤把清洗结果写到新文件 `data/demo_train_clean.jsonl`。你只需告诉我第 6/13 行怎么处理，以及第 19 行是否标为负面。"
+}

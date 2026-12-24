@@ -1,0 +1,29 @@
+{
+  "question": "data/demo_train.jsonl 和 data/demo_test.jsonl 能直接拿去训练吗？",
+  "model": "deepseek-flash",
+  "steps": [
+    {
+      "tool": "load_skill",
+      "args": "{\"skill\": \"dataset-check\"}",
+      "ok": true,
+      "observation": "【skill：dataset-check】\n# 文本数据集体检\n\n目标：给用户一个明确结论——这份数据能不能直接拿去训练，不能的话先修什么。\n\n## 步骤\n\n1. **运行脚本**，把用户给的所有文件一次传进去（只有同时传入训练集和测试集，才能查出泄漏）：\n\n   ```\n   python3 scripts/check_dataset.py train.jsonl test.jsonl\n   ```\n\n   - 脚本会自动识别文本列和标签列。识别不出来时会列出现有的列名，这时加 `--text 列名` 和 `--label 列名` 重跑。\n   - 句子对数据用逗号写两列：`--text sentence1,sentence2`。\n   - 所有数字都以脚本输出为准，不要自己读文件去数，也不要估计。\n\n2. **看脚本末尾的「发现的问题」**。\n   - 写着「无」：跳到第 3 步。\n   - 列出了 `[LEAKAGE]`、`[CONFLICT]` 等代号：先读 `references/fix-guide.md`，按里面对应代号的办法给建议。\n\n3. **按下面的格式回答**：\n\n   ```\n   结论：可以直接训练 / 修复后再训练\n\n   | 问题 | 文件 | 数量 | 例子（行号） |\n   （没有问题时省略表格，用一句话说明检查了什么）\n\n   修复顺序：\n   1. ……（先修什么、为什么、怎么修）\n   ```\n\n## 注意\n\n- 只检查，不改用户的文件。用户明确要求清洗时，把结果写到新文件，不覆盖原文件。\n- 只有 `[IMBALANCE]` 一项时，结论仍是「可以直接训练」，但要提醒看 macro-F1 而不是只看准确率。\n- 脚本只比对完全相同的文本，查不出改写、近似重复和标错的标签。结论里不要说「数据没有任何问题」，要说「脚本检查的这几项没有发现问题」。\n\n附带文件：references/fix-guide.md、scripts/check_dataset.py"
+    },
+    {
+      "tool": "run_skill_script",
+      "args": "{\"skill\": \"dataset-check\", \"path\": \"scripts/check_dataset.py\", \"args\": [\"data/demo_train.jsonl\", \"data/demo_test.jsonl\"]}",
+      "ok": true,
+      "observation": "## demo_train.jsonl\n- 行数：23，有效文本：21\n- 文本列：text；标签列：label\n- 标签分布（2 类）：正面=17，负面=3\n- 文本长度（字符）：最短 8，中位数 13，最长 15\n\n## demo_test.jsonl\n- 行数：6，有效文本：6\n- 文本列：text；标签列：label\n- 标签分布（2 类）：正面=3，负面=3\n- 文本长度（字符）：最短 10，中位数 12，最长 15\n\n## 发现的问题\n[BAD_ROW] demo_train.jsonl：解析不了的行 1 行（第 14 行）\n[EMPTY] demo_train.jsonl：文本为空 1 行（第 5 行）\n[NO_LABEL] demo_train.jsonl：缺少标签 1 行（第 19 行）\n[CONFLICT] demo_train.jsonl：同一文本有不同标签 1 组（第 6、13 行）\n[DUPLICATE] demo_train.jsonl：重复的多余行 1 行（第 9 行）\n[IMBALANCE] demo_train.jsonl：最多的类 正面（17）是最少的类 负面（3）的 5.7 倍\n[LEAKAGE] demo_train.jsonl 与 demo_test.jsonl：相同文本 2 条，占 demo_test.jsonl 不同文本的 33.33%（demo_train.jsonl 第 4 行 = demo_test.jsonl 第 4 行；demo_train.jsonl 第 7 行 = demo_test.jsonl 第 2 行）"
+    },
+    {
+      "tool": "read_skill_file",
+      "args": "{\"skill\": \"dataset-check\", \"path\": \"references/fix-guide.md\"}",
+      "ok": true,
+      "observation": "# 修复指南\n\n按这个顺序处理。前面的步骤会改变后面的数量，每修完一步都重跑一次脚本。\n\n## 1. BAD_ROW / EMPTY / NO_LABEL：坏行、空文本、缺标签\n\n- 坏行先看原因：多半是编码、引号没转义或导出时被截断。只有零星几行就删掉；超过 1% 说明导出流程有问题，应该回去重新导出。\n- 空文本直接删，没有任何可学的信息。\n- 缺标签的样本不能当成某个默认类别，要么补标，要么删掉。\n\n## 2. CONFLICT：同一文本有不同标签\n\n- 数量少：人工看一遍，改成正确的标签。\n- 数量多、看不过来：整组删除。不要「保留第一条」，那等于随机选一个标签。\n- 某两个类别之间反复冲突，说明标注规范里这两类的边界不清楚，先改规范。\n\n## 3. DUPLICATE：同一文件内重复\n\n- 每组保留一条。\n- 重复会让这些样本的权重变大；在测试集里则会让分数偏向这几条。\n\n## 4. LEAKAGE：不同文件之间有相同文本\n\n- 影响最大：测试分数会虚高，之前用这份数据得到的分数都不能信。\n- **从训练集里删，不要从测试集里删**，这样测试集不变，新旧模型的分数还能比较。\n- 删完必须重新训练、重新评测。\n\n## 5. IMBALANCE：类别不均衡\n\n- 不算错误，不需要删数据。\n- 评测看 macro-F1 和每一类的召回率，不要只看准确率。\n- 少数类分数低时，再考虑类别权重或补充少数类样本。只对训练集做，测试集保持真实分布。\n"
+    }
+  ],
+  "final_answer": "结论：**修复后再训练**\n\n| 问题 | 文件 | 数量 | 例子（行号） |\n|---|---|---|---|\n| BAD_ROW 解析不了的行 | demo_train.jsonl | 1 行 | 第 14 行 |\n| EMPTY 文本为空 | demo_train.jsonl | 1 行 | 第 5 行 |\n| NO_LABEL 缺少标签 | demo_train.jsonl | 1 行 | 第 19 行 |\n| CONFLICT 同一文本不同标签 | demo_train.jsonl | 1 组 | 第 6、13 行 |\n| DUPLICATE 重复的多余行 | demo_train.jsonl | 1 行 | 第 9 行 |\n| LEAKAGE 训练集与测试集相同文本 | demo_train.jsonl ↔ demo_test.jsonl | 2 条（占测试集不同文本的 33.33%） | train 第 4 行 = test 第 4 行；train 第 7 行 = test 第 2 行 |\n| IMBALANCE 类别不均衡 | demo_train.jsonl | 正面 17 : 负面 3（5.7 倍） | — |\n\n修复顺序：\n\n1. **先修坏行、空文本、缺标签**（train 第 14、5、19 行）。坏行先看原因（编码、引号未转义或导出被截断），零星几行直接删；空文本直接删；缺标签的要么补标要么删，不能当成默认类别。这三行不修，训练脚本可能直接报错或学到噪声。\n2. **处理 CONFLICT**（第 6、13 行）。只有 1 组，人工看一遍改成正确标签即可；不要「保留第一条」，那等于随机选标签。\n3. **去重**（第 9 行）。每组保留一条，重复会让这些样本权重变大。\n4. **处理泄漏**（train 第 4、7 行）。**从训练集里删，不要动测试集**，这样测试集不变、新旧分数可比。这条影响最大：测试集有 1/3 的文本在训练集里出现过，之前用这份数据得到的分数都不可信，删完必须重新训练、重新评测。\n5. **类别不均衡**（正面 17 : 负面 3）。这不算错误，不用删数据；但评测要看 macro-F1 和各类召回率，别只看准确率。少数类分数低时再考虑类别权重或补样本，且只对训练集做。\n\n每修完一步重跑一次脚本，数量会随前面的步骤变化。\n\n另外提醒：脚本只比对完全相同的文本，查不出改写、近似重复和标错的标签。所以准确说法是「脚本检查的这几项里发现了上述问题」，修完之后也不代表数据一定没问题。需要我帮你把清洗结果写到新文件吗（不覆盖原文件）？",
+  "tokens": {
+    "prompt": 5964,
+    "completion": 874
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "llm": {
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "max_tokens": 2048,
+    "timeout_seconds": 90,
+    "retries": 3,
+    "extra_body": {"thinking": {"type": "disabled"}}
+  },
+  "max_steps": 8,
+  "script_timeout_seconds": 60,
+  "max_output_chars": 8000
+}
